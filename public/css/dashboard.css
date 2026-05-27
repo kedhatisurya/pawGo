@@ -1,0 +1,505 @@
+/* ==========================================
+   PawGo Dashboard CSS
+   Theme:
+   Navy: #0A2540
+   Cream: #FFF8F0
+   Green: #3B7D5E
+   Background: #F1F3F6
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --navy: #0A2540;
+    --cream: #FFF8F0;
+    --green: #3B7D5E;
+    --light-bg: #F1F3F6;
+    --white: #ffffff;
+    --text: #2b2b2b;
+    --gray: #6b7280;
+
+    --shadow:
+        0 8px 24px rgba(0,0,0,0.08);
+
+    --radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Open Sans',sans-serif;
+    background:var(--light-bg);
+    color:var(--text);
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 7%;
+    background:var(--cream);
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-left{
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--navy);
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--navy);
+    font-weight:600;
+    transition:var(--transition);
+}
+
+.nav-links a:hover{
+    color:var(--green);
+}
+
+/* ================================
+   PROFILE SECTION
+================================ */
+
+.profile-wrapper{
+    position:relative;
+}
+
+.profile-avatar{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:var(--green);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+}
+
+.profile-dropdown{
+    position:absolute;
+    top:70px;
+    right:0;
+    width:280px;
+    background:white;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:18px;
+
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-10px);
+    transition:all 0.3s ease;
+}
+
+/* Active State */
+.profile-dropdown.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.dropdown-header{
+    border-bottom:1px solid #eee;
+    padding-bottom:14px;
+    margin-bottom:12px;
+}
+
+.dropdown-header h4{
+    color:var(--navy);
+}
+
+.dropdown-header p{
+    color:var(--gray);
+    font-size:0.9rem;
+}
+
+.profile-dropdown ul{
+    list-style:none;
+}
+
+.profile-dropdown li{
+    margin:10px 0;
+}
+
+.profile-dropdown a{
+    text-decoration:none;
+    color:var(--text);
+    display:block;
+    padding:12px;
+    border-radius:12px;
+    transition:var(--transition);
+}
+
+.profile-dropdown a:hover{
+    background:#f5f5f5;
+}
+
+.logout-link{
+    color:#d11a2a !important;
+}
+
+.login-btn{
+    text-decoration:none;
+    background:var(--navy);
+    color:white;
+    padding:12px 22px;
+    border-radius:14px;
+    font-weight:600;
+    transition:var(--transition);
+}
+
+.login-btn:hover{
+    background:var(--green);
+}
+
+/* ===============================
+   HERO SECTION
+=============================== */
+
+.hero{
+    padding:70px 7%;
+}
+
+.hero-content{
+    background:linear-gradient(
+        135deg,
+        var(--navy),
+        #13375d
+    );
+    color:white;
+    border-radius:30px;
+    padding:60px;
+    box-shadow:var(--shadow);
+}
+
+.hero-badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.15);
+    padding:10px 18px;
+    border-radius:999px;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:3rem;
+    max-width:700px;
+    line-height:1.3;
+}
+
+.hero p{
+    margin-top:18px;
+    font-size:1.1rem;
+    color:#d5d5d5;
+    max-width:650px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    margin-top:32px;
+}
+
+.primary-btn,
+.secondary-btn{
+    text-decoration:none;
+    padding:15px 28px;
+    border-radius:16px;
+    font-weight:600;
+    transition:var(--transition);
+}
+
+.primary-btn{
+    background:var(--green);
+    color:white;
+}
+
+.primary-btn:hover{
+    transform:translateY(-3px);
+}
+
+.secondary-btn{
+    background:white;
+    color:var(--navy);
+}
+
+.secondary-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ===============================
+   COMMON SECTION
+=============================== */
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.section-header h2{
+    color:var(--navy);
+}
+
+.section-btn{
+    text-decoration:none;
+    background:var(--green);
+    color:white;
+    padding:12px 18px;
+    border-radius:14px;
+}
+
+/* ===============================
+   PETS SECTION
+=============================== */
+
+.pets-section{
+    padding:0 7% 80px;
+}
+
+.pets-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(280px,1fr));
+    gap:25px;
+}
+
+.pet-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+
+.pet-card:hover{
+    transform:translateY(-8px);
+}
+
+.pet-image{
+    height:220px;
+    background:#e9ecef;
+}
+
+.pet-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.placeholder-image{
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:4rem;
+}
+
+.pet-details{
+    padding:24px;
+}
+
+.pet-details h3{
+    margin-bottom:14px;
+    color:var(--navy);
+}
+
+.pet-details p{
+    margin-bottom:10px;
+    color:var(--gray);
+}
+
+.view-btn{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    background:var(--navy);
+    color:white;
+    padding:12px 20px;
+    border-radius:14px;
+    transition:var(--transition);
+}
+
+.view-btn:hover{
+    background:var(--green);
+}
+
+/* ===============================
+   EMPTY STATE
+=============================== */
+
+.empty-state{
+    background:white;
+    border-radius:28px;
+    padding:60px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.empty-icon{
+    font-size:4rem;
+}
+
+.empty-state h3{
+    margin-top:15px;
+    color:var(--navy);
+}
+
+.empty-state p{
+    color:var(--gray);
+    margin:15px 0 25px;
+}
+
+/* ===============================
+   FEATURES
+=============================== */
+
+.features-section{
+    padding:0 7% 100px;
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(250px,1fr));
+    gap:24px;
+}
+
+.feature-card{
+    background:white;
+    border-radius:24px;
+    padding:35px;
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-icon{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    background:var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.feature-card h3{
+    color:var(--navy);
+    margin-bottom:12px;
+}
+
+.feature-card p{
+    color:var(--gray);
+    line-height:1.6;
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+
+@media(max-width:992px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-left{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .hero-content{
+        padding:40px;
+    }
+
+    .hero h1{
+        font-size:2.3rem;
+    }
+}
+
+@media(max-width:768px){
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding:40px 5%;
+    }
+
+    .hero-content{
+        padding:35px 25px;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .section-header{
+        flex-direction:column;
+        gap:15px;
+        align-items:flex-start;
+    }
+
+    .empty-state{
+        padding:40px 20px;
+    }
+}
+
+@media(max-width:480px){
+
+    .logo{
+        font-size:1.5rem;
+    }
+
+    .hero h1{
+        font-size:1.7rem;
+    }
+
+    .profile-dropdown{
+        width:240px;
+    }
+}

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawGo Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+    <body>
+
+<!-- ==========================
+     NAVBAR
+========================== -->
+<nav class="navbar">
+
+    <div class="nav-left">
+
+        <div class="logo">
+            🐾 PawGo
+        </div>
+
+        <ul class="nav-links">
+
+            <% if(user) { %>
+
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Store</a></li>
+                <li><a href="#">Appointments</a></li>
+
+            <% } else { %>
+
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Store</a></li>
+                <li><a href="#">About</a></li>
+
+            <% } %>
+
+        </ul>
+
+    </div>
+
+    <div class="nav-right">
+
+        <% if(user) { %>
+
+            <div class="profile-wrapper">
+
+                <div
+                    class="profile-avatar"
+                    id="profileToggle"
+                >
+                    <%= user.name
+                    ? user.name.charAt(0).toUpperCase()
+                    : "U" %>
+                </div>
+
+                <div
+                    class="profile-dropdown"
+                    id="profileDropdown"
+                >
+
+                    <div class="dropdown-header">
+
+                        <h4>
+                            <%= user.name %>
+                        </h4>
+
+                        <p>
+                            <%= user.email %>
+                        </p>
+
+                    </div>
+
+                    <ul>
+                        <li>
+                            <a href="#">
+                                👤 My Profile
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                ⚙️ Settings
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="/logout">
+                                🚪 Logout
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="guest-buttons">
+
+                <a href="/login"
+                   class="secondary-btn">
+                    Login
+                </a>
+
+                <a href="/signup"
+                   class="primary-btn">
+                    Sign Up
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</nav>
+
+<!-- ==========================
+     HERO SECTION
+========================== -->
+
+<section class="hero">
+
+    <% if(user) { %>
+
+        <!-- Logged In Hero -->
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+                🐾 Welcome back
+            </span>
+
+            <h1>
+                Welcome,
+                <%= user.name %>
+            </h1>
+
+            <p>
+                Manage your pet care,
+                appointments and services
+                in one place.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#"
+                   class="primary-btn">
+                    + Add Pet
+                </a>
+
+            </div>
+
+        </div>
+
+    <% } else { %>
+
+        <!-- Guest Hero -->
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+                🐾 Welcome to PawGo
+            </span>
+
+            <h1>
+                Everything your pet needs,
+                all in one place.
+            </h1>
+
+            <p>
+                Pet care, food, grooming,
+                appointments and wellness
+                tracking for your furry friend.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/signup"
+                   class="primary-btn">
+                    Get Started
+                </a>
+
+                <a href="/login"
+                   class="secondary-btn">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<!-- ==========================
+     LOGGED IN SECTION
+========================== -->
+
+<% if(user) { %>
+
+<section class="pets-section">
+
+    <div class="section-header">
+
+        <h2>My Pets</h2>
+
+        <a href="#"
+           class="section-btn">
+            + Add Pet
+        </a>
+
+    </div>
+
+    <% if(pets && pets.length > 0) { %>
+
+        <div class="pets-grid">
+
+            <% pets.forEach(pet => { %>
+
+                <div class="pet-card">
+
+                    <div class="placeholder-image">
+                        🐶
+                    </div>
+
+                    <div class="pet-details">
+
+                        <h3>
+                            <%= pet.name %>
+                        </h3>
+
+                        <p>
+                            <strong>Type:</strong>
+                            <%= pet.type %>
+                        </p>
+
+                        <p>
+                            <strong>Breed:</strong>
+                            <%= pet.breed %>
+                        </p>
+
+                        <p>
+                            <strong>Age:</strong>
+                            <%= pet.age %>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                🐾
+            </div>
+
+            <h3>
+                No pets added yet
+            </h3>
+
+            <p>
+                Add your first pet
+                to get personalized
+                recommendations.
+            </p>
+
+            <a href="#"
+               class="primary-btn">
+                + Add Pet
+            </a>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<section class="features-section">
+
+    <div class="section-header">
+        <h2>Quick Features</h2>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                🏥
+            </div>
+            <h3>Services</h3>
+            <p>Book grooming and vet care.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                🍖
+            </div>
+            <h3>Store</h3>
+            <p>Buy quality pet food.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                📅
+            </div>
+            <h3>Appointments</h3>
+            <p>Manage bookings easily.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<% } else { %>
+
+<!-- ==========================
+     GUEST FEATURES
+========================== -->
+
+<section class="features-section">
+
+    <div class="section-header">
+        <h2>Why PawGo?</h2>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                🏥
+            </div>
+            <h3>Pet Services</h3>
+            <p>
+                Grooming, training
+                and veterinary care.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                🍖
+            </div>
+            <h3>Pet Store</h3>
+            <p>
+                Quality food and
+                accessories.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                ❤️
+            </div>
+            <h3>Health Tracking</h3>
+            <p>
+                Track pet wellness
+                and records.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<% } %>
+
+</body>
+
+
+
+    <script>
+        
+    const profileToggle =
+        document.getElementById("profileToggle");
+
+    const profileDropdown =
+        document.getElementById("profileDropdown");
+
+    profileToggle.addEventListener("click", () => {
+        profileDropdown.classList.toggle("show");
+    });
+
+    // Close dropdown when clicked outside
+    document.addEventListener("click", (event) => {
+
+        if (
+            !profileToggle.contains(event.target) &&
+            !profileDropdown.contains(event.target)
+        ) {
+            profileDropdown.classList.remove("show");
+        }
+
+    });
+
+    </script>
+
+</body>
+</html>
