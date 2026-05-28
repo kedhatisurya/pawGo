@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Pet | PawGo</title>
+
+    <link rel="stylesheet" href="/css/addPet.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="navbar__inner">
+
+            <a href="/" class="navbar__logo">
+                <span class="navbar__logo-icon">🐾</span>
+                <span class="navbar__logo-text">PawGo</span>
+            </a>
+
+            <div class="navbar__right">
+
+                <% if(user) { %>
+                    <div class="navbar__welcome">
+                        <i class="fa-solid fa-user navbar__welcome-icon"></i>
+                        Welcome, <strong><%= user.name %></strong>
+                    </div>
+                <% } %>
+
+                <a href="/dashboard" class="navbar__link">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <% if(user) { %>
+                    <a href="/logout" class="navbar__btn-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </a>
+                <% } %>
+
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button class="navbar__hamburger" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="navbar__drawer" id="mobileDrawer">
+
+            <% if(user) { %>
+                <div class="drawer__welcome">
+                    Welcome, <strong><%= user.name %></strong>
+                </div>
+            <% } %>
+
+            <a href="/dashboard" class="drawer__link">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <% if(user) { %>
+                <a href="/logout"
+                   class="drawer__link drawer__link--logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            <% } %>
+
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+
+        <div class="hero__decor">
+            <span class="hero__paw hero__paw--1">🐾</span>
+            <span class="hero__paw hero__paw--2">🐾</span>
+            <span class="hero__paw hero__paw--3">🐾</span>
+            <span class="hero__paw hero__paw--4">🐾</span>
+        </div>
+
+        <div class="container hero__inner">
+
+            <div class="hero__badge">
+                <i class="fa-solid fa-paw"></i>
+                PawGo Pet Profile
+            </div>
+
+            <h1 class="hero__title">
+                Add Your Pet
+            </h1>
+
+            <p class="hero__subtitle">
+                Help us know your furry friend better.
+                Add your pet details and begin their PawGo journey.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+        <div class="container">
+
+            <div class="form-card">
+
+                <!-- Card Header -->
+                <div class="form-card__header">
+
+                    <div class="form-card__header-icon">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+
+                    <div>
+                        <h2 class="form-card__title">
+                            Pet Information
+                        </h2>
+
+                        <p class="form-card__subtitle">
+                            Fill in your pet's details below
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Form -->
+                <form
+                    action="/add-pet"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="pet-form"
+                >
+
+                    <!-- Photo Upload -->
+                    <div class="photo-upload-area">
+
+                        <input
+                            type="file"
+                            id="petPhoto"
+                            name="petPhoto"
+                            class="photo-upload__input"
+                            accept="image/*"
+                        >
+
+                        <label
+                            for="petPhoto"
+                            class="photo-upload__label"
+                        >
+
+                            <div class="photo-upload__preview">
+
+                                <img
+                                    src=""
+                                    alt="Pet Preview"
+                                    class="photo-upload__img"
+                                    id="previewImage"
+                                >
+
+                                <div class="photo-upload__placeholder">
+                                    <div class="photo-upload__icon-wrap">
+                                        <i class="fa-solid fa-camera"></i>
+                                    </div>
+
+                                    <div class="photo-upload__text">
+                                        Upload Pet Photo
+                                    </div>
+
+                                    <div class="photo-upload__hint">
+                                        JPG, PNG up to 5MB
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="photo-upload__change">
+                                <i class="fa-solid fa-pen"></i>
+                                Change Photo
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                    <!-- Form Grid -->
+                    <div class="form-grid">
+
+                        <!-- Pet Name -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-signature form-label__icon"></i>
+                                Pet Name
+                            </label>
+
+                            <div class="input-wrap">
+                                <input
+                                    type="text"
+                                    name="petName"
+                                    class="form-input"
+                                    placeholder="Enter pet name"
+                                    required
+                                >
+                                <div class="input-focus-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Breed -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-dna form-label__icon"></i>
+                                Breed
+                            </label>
+
+                            <div class="input-wrap">
+                                <input
+                                    type="text"
+                                    name="breed"
+                                    class="form-input"
+                                    placeholder="Golden Retriever"
+                                    required
+                                >
+                                <div class="input-focus-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-cake-candles form-label__icon"></i>
+                                Age
+                            </label>
+
+                            <div class="input-wrap input-wrap--suffix">
+                                <input
+                                    type="number"
+                                    name="age"
+                                    class="form-input"
+                                    placeholder="2"
+                                    required
+                                >
+                                <span class="input-suffix">yrs</span>
+                                <div class="input-focus-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Weight -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-weight-scale form-label__icon"></i>
+                                Weight
+                            </label>
+
+                            <div class="input-wrap input-wrap--suffix">
+                                <input
+                                    type="number"
+                                    name="weight"
+                                    class="form-input"
+                                    placeholder="10"
+                                    required
+                                >
+                                <span class="input-suffix">kg</span>
+                                <div class="input-focus-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-venus-mars form-label__icon"></i>
+                                Gender
+                            </label>
+
+                            <div class="select-wrap">
+                                <select
+                                    name="gender"
+                                    class="form-select"
+                                    required
+                                >
+                                    <option selected disabled>
+                                        Select gender
+                                    </option>
+
+                                    <option value="Male">
+                                        Male
+                                    </option>
+
+                                    <option value="Female">
+                                        Female
+                                    </option>
+                                </select>
+
+                                <span class="select-arrow">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Vaccination -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-syringe form-label__icon"></i>
+                                Vaccination Status
+                            </label>
+
+                            <div class="select-wrap">
+                                <select
+                                    name="vaccinationStatus"
+                                    class="form-select"
+                                    required
+                                >
+                                    <option selected disabled>
+                                        Select status
+                                    </option>
+
+                                    <option value="Vaccinated">
+                                        Vaccinated
+                                    </option>
+
+                                    <option value="Not Vaccinated">
+                                        Not Vaccinated
+                                    </option>
+                                </select>
+
+                                <span class="select-arrow">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Pet Type -->
+                        <div class="form-group form-group--full">
+
+                            <label class="form-label">
+                                <i class="fa-solid fa-paw form-label__icon"></i>
+                                Pet Type
+                            </label>
+
+                            <div class="pet-type-group">
+
+                                <label class="pet-type-chip">
+                                    <input type="radio" name="petType" value="Dog" required>
+                                    <span>🐶 Dog</span>
+                                </label>
+
+                                <label class="pet-type-chip">
+                                    <input type="radio" name="petType" value="Cat">
+                                    <span>🐱 Cat</span>
+                                </label>
+
+                                <label class="pet-type-chip">
+                                    <input type="radio" name="petType" value="Bird">
+                                    <span>🐦 Bird</span>
+                                </label>
+
+                                <label class="pet-type-chip">
+                                    <input type="radio" name="petType" value="Other">
+                                    <span>🐾 Other</span>
+                                </label>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-actions">
+
+                        <a href="/dashboard" class="btn btn--cancel">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Back
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="btn btn--submit"
+                        >
+                            <span class="btn__text">
+                                <i class="fa-solid fa-save"></i>
+                                submit
+                            </span>
+
+                            <span class="btn__loader">
+                                Saving...
+                            </span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer__inner">
+
+            <div class="footer__logo">
+                🐾 PawGo
+            </div>
+
+            <div class="footer__copy">
+                © 2026 PawGo. Because your pet deserves the best.
+            </div>
+
+            <div class="footer__links">
+                <a href="#">Privacy</a>
+                <a href="#">Support</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const hamburger =
+            document.getElementById('hamburgerBtn');
+
+        const drawer =
+            document.getElementById('mobileDrawer');
+
+        hamburger?.addEventListener('click', () => {
+            hamburger.classList.toggle('is-active');
+            drawer.classList.toggle('is-open');
+        });
+
+        // Image Preview
+        const fileInput =
+            document.getElementById('petPhoto');
+
+        const previewImage =
+            document.getElementById('previewImage');
+
+        fileInput?.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (file) {
+                previewImage.src =
+                    URL.createObjectURL(file);
+
+                previewImage.style.display =
+                    'block';
+            }
+        });
+    </script>
+
+</body>
+</html>
+```

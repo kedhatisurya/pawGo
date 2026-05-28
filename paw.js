@@ -21,6 +21,7 @@ app.use(session({
 }));
 
 const hostrouter = require('./routes/hostrouter');
+const userRouter = require('./routes/userRouter');
 app.use(express.json());
 const path = require('path');
 const authRouter = require('./routes/authRouter');
@@ -28,20 +29,48 @@ app.use(express.static(path.join(__dirname,'public')));
 app.use(express.urlencoded({extended:true}));
 app.use('/api/pawgo',hostrouter);
 app.use(authRouter);
+app.use(userRouter);
 app.get("/guest", (req, res) => {
 
-    // Remove previous login session
-    req.session.user = null;
+    delete req.session.user;
+
     res.render("dashboard", {
         user: null,
         pets: []
     });
 
 });
+app.get('/', (req, res) => {
 
-app.use((req, res, next) => {
-    res.status(404).sendFile(path.join(__dirname, 'public', 'pawlogin.html'));
+    if (req.session.user) {
+        return res.render('dashboard', {
+            user: req.session.user,
+            pets: []
+        });
+    }
+  else{
+    res.sendFile(
+        path.join(
+            __dirname,
+            'public',
+            'pawlogin.html'
+        )
+    );
+
+  }
+    
 });
+app.get('/dashboard',(req,res)=>{
+
+    if (req.session.user) {
+        return res.render('dashboard', {
+            user: req.session.user,
+            pets: []
+        });
+    }
+    res.redirect('/pawlogin.html');
+});
+
 const port=process.env.PORT;
 
 mongoose.connect(process.env.DB_URL).then(()=>{

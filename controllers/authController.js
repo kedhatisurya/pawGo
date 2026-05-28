@@ -38,8 +38,6 @@ async (req, res) => {
         email: existingUser.email
     };
 
-    
-
     // Success
     res.render("dashboard", {
         user: req.session.user || null,
