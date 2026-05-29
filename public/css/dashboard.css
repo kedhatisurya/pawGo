@@ -64,23 +64,9 @@ body{
     font-weight:700;
     color:var(--navy);
 }
+.nav-links{ display:flex; gap:28px; list-style:none; } .nav-links a{ text-decoration:none; color:var(--navy); font-weight:600; transition:var(--transition); } .nav-links a:hover{ color:var(--green); }
 
-.nav-links{
-    display:flex;
-    gap:28px;
-    list-style:none;
-}
 
-.nav-links a{
-    text-decoration:none;
-    color:var(--navy);
-    font-weight:600;
-    transition:var(--transition);
-}
-
-.nav-links a:hover{
-    color:var(--green);
-}
 
 /* ================================
    PROFILE SECTION

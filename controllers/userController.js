@@ -51,8 +51,14 @@ const storePetDetails= async(req,res,next)=>{
         next(error);
     }
 };
+const getServices=(req,res,next)=>{
+    res.render("services",{
+        user:req.session.user
+    });
+}
 
 module.exports={
     addPet,
-    storePetDetails
+    storePetDetails,
+    getServices
 }
