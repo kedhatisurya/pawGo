@@ -1,5 +1,11 @@
 const express = require('express');
 const app = express();
+const path = require('path');
+app.use(
+    "/uploads",
+    express.static("uploads")
+);
+
 app.set('view engine','ejs');
 app.set('views','views');
 require('dotenv').config();
@@ -20,10 +26,10 @@ app.use(session({
     }
 }));
 
+const Pet = require('./model/pet');
 const hostrouter = require('./routes/hostrouter');
 const userRouter = require('./routes/userRouter');
 app.use(express.json());
-const path = require('path');
 const authRouter = require('./routes/authRouter');
 app.use(express.static(path.join(__dirname,'public')));
 app.use(express.urlencoded({extended:true}));
@@ -40,35 +46,58 @@ app.get("/guest", (req, res) => {
     });
 
 });
-app.get('/', (req, res) => {
+app.get('/', async (req, res) => {
 
-    if (req.session.user) {
-        return res.render('dashboard', {
-            user: req.session.user,
-            pets: []
-        });
+    if (!req.session.user) {
+        return res.redirect('/pawlogin.html');
     }
-  else{
-    res.sendFile(
-        path.join(
-            __dirname,
-            'public',
-            'pawlogin.html'
-        )
-    );
 
-  }
-    
+    try {
+
+        const pets = await Pet.find({
+            owner: req.session.user.id
+        });
+
+        res.render('dashboard', {
+            user: req.session.user,
+            pets
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+        res.status(500).send(
+            "Error loading dashboard"
+        );
+    }
 });
-app.get('/dashboard',(req,res)=>{
 
-    if (req.session.user) {
-        return res.render('dashboard', {
-            user: req.session.user,
-            pets: []
-        });
+app.get('/dashboard', async (req, res) => {
+
+    if (!req.session.user) {
+        return res.redirect('/pawlogin.html');
     }
-    res.redirect('/pawlogin.html');
+
+    try {
+
+        const pets = await Pet.find({
+            owner: req.session.user.id
+        });
+
+        res.render('dashboard', {
+            user: req.session.user,
+            pets
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+        res.status(500).send(
+            "Error loading dashboard"
+        );
+    }
 });
 
 const port=process.env.PORT;

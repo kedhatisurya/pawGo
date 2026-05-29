@@ -134,7 +134,7 @@
 
                 <!-- Form -->
                 <form
-                    action="/add-pet"
+                    action="/petDetails"
                     method="POST"
                     enctype="multipart/form-data"
                     class="pet-form"
@@ -453,6 +453,19 @@
                     'block';
             }
         });
+        const form =
+    document.querySelector(".pet-form");
+
+const submitBtn =
+    document.querySelector(".btn--submit");
+
+form.addEventListener("submit", () => {
+
+    submitBtn.disabled = true;
+
+    submitBtn.innerHTML =
+        "Saving...";
+});
     </script>
 
 </body>

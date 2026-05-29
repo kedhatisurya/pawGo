@@ -1,6 +1,7 @@
 const path = require('path');
 const user = require('../model/usermodel');
 const bcrypt = require('bcrypt');
+const Pet = require('../model/pet');
 
 const rootDir =
 require('../utils/utilPath');
@@ -38,10 +39,13 @@ async (req, res) => {
         email: existingUser.email
     };
 
+     const pets = await Pet.find({
+            owner: req.session.user.id
+        });
     // Success
     res.render("dashboard", {
         user: req.session.user || null,
-        pets: []
+        pets: pets
     });
     
 };
