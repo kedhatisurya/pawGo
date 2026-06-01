@@ -1,57 +1,50 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PawGo Dashboard</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawGo — Because Your Pet Deserves The Best</title>
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Dashboard CSS -->
-    <link rel="stylesheet" href="/css/dashboard.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/css/dashboard.css" />
 </head>
 
 <body>
-    
 
-<!-- ==========================
-     NAVBAR
-========================== -->
-<nav class="navbar">
+  <!-- ==============================
+       NAVBAR
+  ============================== -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container navbar__inner">
 
-    <div class="nav-left">
-
+        <!-- Logo -->
         <div class="logo">
             🐾 PawGo
         </div>
 
-        <ul class="nav-links">
 
-            <% if(user) { %>
-
-                <li><a href="#">Home</a></li>
-                <li><a href="/getServices">Services</a></li>
-                <li><a href="#">Store</a></li>
-                <li><a href="#">Appointments</a></li>
-
-            <% } else { %>
-
-                <li><a href="/getServices">Services</a></li>
-                <li><a href="#">Store</a></li>
-                <li><a href="#">About</a></li>
-
-            <% } %>
-
+        <!-- Nav Links -->
+        <ul class="navbar__links" role="list">
+          <li><a href="/" class="active">Home</a></li>
+          <li><a href="/getServices">Services</a></li>
+          <li><a href="/store">Store</a></li>
+          <li><a href="/adoption">Adoption</a></li>
+          <li><a href="/veterinary">Veterinary Care</a></li>
+          <li><a href="/ai-assistant">AI Assistant</a></li>
+          <li><a href="/about">About</a></li>
         </ul>
 
-    </div>
-
-    <div class="nav-right">
+        <!-- Profile -->
+        <div class="navbar__profile">
 
         <% if(user) { %>
 
@@ -126,279 +119,441 @@
         <% } %>
 
     </div>
+    </nav>
+  </header>
 
-</nav>
+  <!-- ==============================
+       HERO SECTION
+  ============================== -->
+  <section class="hero" aria-label="Hero">
+    <div class="container">
+      <div class="hero__inner">
 
-<!-- ==========================
-     HERO SECTION
-========================== -->
+        <!-- LEFT: Content -->
+        <div class="hero__content">
 
-<section class="hero">
+          <div class="hero__badge">
+            🐾 Trusted by 12,000+ Pet Families
+          </div>
 
-    <% if(user) { %>
+          <h1 class="hero__headline">
+            Because Your Pet<br>
+            Deserves <span>The Best</span> 🐾
+          </h1>
 
-        <!-- Logged In Hero -->
+          <p class="hero__sub">
+            Everything your pet needs — food, healthcare,
+            adoption, AI assistance, and premium care,
+            all in one beautiful place.
+          </p>
 
-        <div class="hero-content">
-
-            <span class="hero-badge">
-                🐾 Welcome back
-            </span>
-
-            <h1>
-                Welcome,
-                <%= user.name %>
-            </h1>
-
-            <p>
-                Manage your pet care,
-                appointments and services
-                in one place.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="/addpet"
-                   class="primary-btn">
-                    + Add Pet
-                </a>
-
-            </div>
-
-        </div>
-
-    <% } else { %>
-
-        <!-- Guest Hero -->
-
-        <div class="hero-content">
-
-            <span class="hero-badge">
-                🐾 Welcome to PawGo
-            </span>
-
-            <h1>
-                Everything your pet needs,
-                all in one place.
-            </h1>
-
-            <p>
-                Pet care, food, grooming,
-                appointments and wellness
-                tracking for your furry friend.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="/pawsignup.html"
-                   class="primary-btn">
-                    Get Started
-                </a>
-
-                <a href="/pawlogin.html"
-                   class="secondary-btn">
-                    Login
-                </a>
-
-            </div>
-
-        </div>
-
-    <% } %>
-
-</section>
-
-<!-- ==========================
-     LOGGED IN SECTION
-========================== -->
-
-<% if(user) { %>
-
-<section class="pets-section">
-
-    <div class="section-header">
-
-        <h2>My Pets</h2>
-
-        <a href="/addpet"
-           class="section-btn">
-            + Add Pet
-        </a>
-
-    </div>
-
-    <% if(pets && pets.length > 0) { %>
-
-        <div class="pets-grid">
-
-            <% pets.forEach(pet => { %>
-                <div class="pet-card">
-
-    <img
-        src="<%= pet.petPhoto %>"
-        alt="<%= pet.petName %>"
-        class="pet-image"
-    >
-
-    <div class="pet-details">
-
-        <h3>
-            <%= pet.petName %>
-        </h3>
-
-        <p>
-            <strong>Breed:</strong>
-            <%= pet.breed %>
-        </p>
-
-        <p>
-            <strong>Age:</strong>
-            <%= pet.age %> years
-        </p>
-
-        <p>
-            <strong>Weight:</strong>
-            <%= pet.weight %> kg
-        </p>
-
-        <span class="pet-type-badge">
-            <%= pet.petType %>
-        </span>
-
-    </div>
-
-</div>
-
-                
-
-            <% }) %>
-
-        </div>
-
-
-    <% } else { %>
-
-        <div class="empty-state">
-
-            <div class="empty-icon">
-                🐾
-            </div>
-
-            <h3>
-                No pets added yet
-            </h3>
-
-            <p>
-                Add your first pet
-                to get personalized
-                recommendations.
-            </p>
-
-            <a href="/addpet"
-               class="primary-btn">
-                + Add Pet
+          <div class="hero__ctas">
+            <a href="/services" class="btn btn-primary">
+              Explore Services →
             </a>
 
+            <a href="/about" class="btn btn-outline">
+              Discover PawGo
+            </a>
+          </div>
+
+          <div class="hero__stats">
+
+            <div class="hero__stat">
+              <span class="hero__stat-num">12K+</span>
+              <span class="hero__stat-label">Happy Pets</span>
+            </div>
+
+            <div class="hero__stat">
+              <span class="hero__stat-num">500+</span>
+              <span class="hero__stat-label">Vet Experts</span>
+            </div>
+
+            <div class="hero__stat">
+              <span class="hero__stat-num">24/7</span>
+              <span class="hero__stat-label">AI Assistant</span>
+            </div>
+
+          </div>
         </div>
 
-    <% } %>
+        <!-- RIGHT: Pet Visual -->
+        <div class="hero__visual" aria-hidden="true">
 
-</section>
+          <div class="hero__blob">
+            <svg
+              viewBox="0 0 500 500"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <path
+                d="M260,60 C320,40 400,80 430,160 C460,240 440,320 390,380
+                   C340,440 250,460 180,430 C110,400 70,330 60,250
+                   C50,170 90,90 160,65 C200,52 230,75 260,60 Z"
+                fill="#0A2540"
+                opacity="0.08"
+              />
 
-<section class="features-section">
+              <path
+                d="M240,80 C300,55 390,100 420,180 C450,260 420,340 365,395
+                   C310,450 220,460 155,428 C90,396 55,325 55,245
+                   C55,165 105,80 180,68 C210,62 225,95 240,80 Z"
+                fill="#3B7D5E"
+                opacity="0.07"
+              />
+            </svg>
+          </div>
 
-    <div class="section-header">
-        <h2>Quick Features</h2>
+          <span class="hero__paw hero__paw--1">🐾</span>
+          <span class="hero__paw hero__paw--2">🐾</span>
+          <span class="hero__paw hero__paw--3">🐾</span>
+          <span class="hero__paw hero__paw--4">🐾</span>
+
+          <div class="hero__chip hero__chip--1">
+            ✅ Vet Verified Care
+          </div>
+
+          <div class="hero__chip hero__chip--2">
+            🤖 AI Assistant Ready
+          </div>
+
+          <img
+            src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80"
+            alt="Happy golden retriever dog"
+            class="hero__pet-img"
+          />
+        </div>
+
+      </div>
     </div>
+  </section>
 
-    <div class="features-grid">
+  <!-- ==============================
+       SERVICES SECTION
+  ============================== -->
+  <section class="services" aria-label="Services">
+    <div class="container">
 
-        <div class="feature-card">
-            <div class="feature-icon">
-                🏥
-            </div>
-            <h3>Services</h3>
-            <p>Book grooming and vet care.</p>
+      <div class="services__header">
+        <span class="section-label">What We Offer</span>
+
+        <h2 class="section-title">
+          Everything For Your Pet
+        </h2>
+
+        <p class="section-sub">
+          From nutrition to vet consultations, grooming to AI guidance —
+          PawGo covers every aspect of your pet's wellbeing.
+        </p>
+      </div>
+
+    
+      <div class="services__grid">
+
+        <!-- Adoption -->
+        <article class="service-card">
+          <div class="service-card__icon">🏡</div>
+
+          <h3 class="service-card__title">
+            Pet Adoption
+          </h3>
+
+          <p class="service-card__desc">
+            Find your perfect companion. We connect loving
+            families with rescued pets looking for a home.
+          </p>
+
+          <a href="/adoption" class="service-card__arrow">
+            Find A Pet →
+          </a>
+        </article>
+
+        <!-- Lost & Found -->
+        <article class="service-card">
+          <div class="service-card__icon">📍</div>
+
+          <h3 class="service-card__title">
+            Lost & Found
+          </h3>
+
+          <p class="service-card__desc">
+            Report or search for lost pets in your area
+            with our community-powered reunification network.
+          </p>
+
+          <a href="/lost-found" class="service-card__arrow">
+            Search Now →
+          </a>
+        </article>
+
+        <!-- AI Assistant -->
+        <article class="service-card">
+          <div class="service-card__icon">🤖</div>
+
+          <h3 class="service-card__title">
+            AI Pet Assistant
+          </h3>
+
+          <p class="service-card__desc">
+            Get instant answers about pet health, behavior,
+            nutrition, and care guidance — available 24/7.
+          </p>
+
+          <a href="/ai-assistant" class="service-card__arrow">
+            Ask AI →
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       FEATURES SECTION
+  ============================== -->
+  <section class="features" aria-label="Features">
+    <div class="container">
+      <div class="features__inner">
+
+        <!-- LEFT: Pet image -->
+        <div class="features__visual" aria-hidden="true">
+
+          <div class="features__blob-bg">
+            <svg viewBox="0 0 440 440"
+                 xmlns="http://www.w3.org/2000/svg">
+
+              <path
+                d="M220,30 C290,20 370,70 400,160
+                   C430,250 400,340 330,390
+                   C260,440 160,440 100,390
+                   C40,340 20,240 40,150
+                   C60,60 150,40 220,30 Z"
+                fill="#3B7D5E"
+                opacity="0.09"
+              />
+            </svg>
+          </div>
+
+          <img
+            src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=600&q=80"
+            alt="Pet owner with dog"
+            class="features__pet-img"
+          />
+
+          <span class="features__paw-bg">🐾</span>
         </div>
 
-        <div class="feature-card">
-            <div class="feature-icon">
-                🍖
-            </div>
-            <h3>Store</h3>
-            <p>Buy quality pet food.</p>
+        <!-- RIGHT: Content -->
+        <div class="features__content">
+
+          <span class="section-label">
+            Why PawGo
+          </span>
+
+          <h2 class="section-title">
+            Everything Your Pet Needs,<br>
+            All In One Place
+          </h2>
+
+          <p class="section-sub">
+            PawGo brings together healthcare, food,
+            adoption, AI guidance, and personalized care
+            so you never have to look anywhere else.
+          </p>
+
+          <ul class="features__list">
+
+            <li class="features__item">
+              <div class="features__item-icon">🏥</div>
+
+              <div class="features__item-text">
+                <strong>
+                  Certified Health Professionals
+                </strong>
+
+                <span>
+                  500+ verified vets available
+                  for in-person and online consultations.
+                </span>
+              </div>
+            </li>
+
+            <li class="features__item">
+              <div class="features__item-icon">🤖</div>
+
+              <div class="features__item-text">
+                <strong>
+                  AI-Powered Guidance
+                </strong>
+
+                <span>
+                  Instant answers to health,
+                  behavior, and nutrition questions — anytime.
+                </span>
+              </div>
+            </li>
+
+            <li class="features__item">
+              <div class="features__item-icon">📦</div>
+
+              <div class="features__item-text">
+                <strong>
+                  Doorstep Delivery
+                </strong>
+
+                <span>
+                  Premium pet food and accessories
+                  delivered right to your home.
+                </span>
+              </div>
+            </li>
+
+            <li class="features__item">
+              <div class="features__item-icon">❤️</div>
+
+              <div class="features__item-text">
+                <strong>
+                  Adoption Network
+                </strong>
+
+                <span>
+                  Connect with rescued pets
+                  looking for loving forever families.
+                </span>
+              </div>
+            </li>
+
+          </ul>
+
+          <a href="/about" class="btn btn-green">
+            Explore More →
+          </a>
         </div>
 
-        <div class="feature-card">
-            <div class="feature-icon">
-                📅
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       TESTIMONIALS SECTION
+  ============================== -->
+  <section class="testimonials" aria-label="Testimonials">
+    <div class="container">
+
+      <div class="testimonials__header">
+        <span class="section-label">
+          Happy Families
+        </span>
+
+        <h2 class="section-title">
+          What Pet Parents Say ❤️
+        </h2>
+
+        <p class="section-sub" style="margin: 0 auto;">
+          Thousands of pet owners trust PawGo
+          for their furry family members.
+          Here's what they have to say.
+        </p>
+      </div>
+
+      <div class="testimonials__grid">
+
+        <article class="testimonial-card">
+          <div class="testimonial-card__quote">"</div>
+
+          <p class="testimonial-card__text">
+            PawGo completely changed how I care
+            for my golden retriever. The vet consultations
+            are so convenient, and the AI assistant
+            helped me spot an allergy issue.
+          </p>
+
+          <div class="testimonial-card__footer">
+            <img
+              src="https://i.pravatar.cc/80?img=47"
+              alt="Priya S."
+              class="testimonial-card__avatar"
+            />
+
+            <div>
+              <div class="testimonial-card__name">
+                Priya Sharma
+              </div>
+
+              <div class="testimonial-card__pet">
+                🐶 Max the Retriever
+              </div>
             </div>
-            <h3>Appointments</h3>
-            <p>Manage bookings easily.</p>
+
+            <div class="testimonial-card__stars">
+              ★★★★★
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       FOOTER
+  ============================== -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer__top">
+
+        <div class="footer__brand">
+
+          <div class="footer__logo">
+            <div class="footer__logo-icon">🐾</div>
+            PawGo
+          </div>
+
+          <p class="footer__tagline">
+            Because Your Pet Deserves The Best.
+            Comprehensive care, all in one place.
+          </p>
         </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">
+            Company
+          </h4>
+
+          <ul class="footer__col-links">
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">
+            Services
+          </h4>
+
+          <ul class="footer__col-links">
+            <li><a href="/veterinary">Veterinary Care</a></li>
+            <li><a href="/grooming">Grooming</a></li>
+            <li><a href="/adoption">Adoption</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          © 2025 PawGo. All rights reserved.
+        </p>
+      </div>
 
     </div>
+  </footer>
 
-</section>
-
-<% } else { %>
-
-<!-- ==========================
-     GUEST FEATURES
-========================== -->
-
-<section class="features-section">
-
-    <div class="section-header">
-        <h2>Why PawGo?</h2>
-    </div>
-
-    <div class="features-grid">
-
-        <div class="feature-card">
-            <div class="feature-icon">
-                🏥
-            </div>
-            <h3>Pet Services</h3>
-            <p>
-                Grooming, training
-                and veterinary care.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="feature-icon">
-                🍖
-            </div>
-            <h3>Pet Store</h3>
-            <p>
-                Quality food and
-                accessories.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="feature-icon">
-                ❤️
-            </div>
-            <h3>Health Tracking</h3>
-            <p>
-                Track pet wellness
-                and records.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<% } %>
 
 </body>
-
-
-
-    <script>
+<script>
         
     const profileToggle =
         document.getElementById("profileToggle");
@@ -423,6 +578,5 @@
     });
 
     </script>
-
-</body>
 </html>
+```

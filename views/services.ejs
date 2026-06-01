@@ -27,10 +27,13 @@
             </button>
 
             <div class="nav-links" id="navLinks">
-                <a href="/">Home</a>
-                <a href="/services" class="active">Services</a>
-                <a href="/about">About</a>
-                <a href="/contact">Contact</a>
+                <li><a href="/">Home</a></li>
+          <li><a href="/getServices" class="active">Services</a></li>
+          <li><a href="/store">Store</a></li>
+          <li><a href="/adoption">Adoption</a></li>
+          <li><a href="/veterinary">Veterinary Care</a></li>
+          <li><a href="/ai-assistant">AI Assistant</a></li>
+          <li><a href="/about">About</a></li>
             </div>
 
             <div class="nav-auth" id="navAuth">
@@ -131,196 +134,347 @@
                 to give your companion the best experience.
             </p>
         </div>
-
-
         <div class="service-grid">
 
-            <!-- Pet Consultation -->
-            <div class="service-card visible">
+    <!-- Pet Consultation -->
+    <div class="service-card">
 
-                <div class="card-top">
-                    <div class="card-icon">🩺</div>
-                    <span class="card-badge">
-                        Popular
-                    </span>
+        <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=480&q=80" alt="Pet Consultation">
+        </div>
+
+        <div class="card-body">
+
+            <div class="card-header">
+
+                <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                    <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                    <circle cx="20" cy="10" r="2"/>
+
+                </svg>
+
+                <div class="card-title-wrap">
+                    <h3>Pet Consultation</h3>
+
+                    <p class="card-subtitle">
+                        Expert veterinary advice for your pet's health,
+                        diet, and wellness from trusted professionals.
+                    </p>
                 </div>
-
-                <h3>Pet Consultation</h3>
-
-                <p>
-                    Get expert veterinary advice for your pet's health,
-                    diet, and wellness from trusted professionals.
-                </p>
-
-                <ul class="card-features">
-                    <li>Certified Veterinarians</li>
-                    <li>Health Checkups</li>
-                    <li>Diet Consultation</li>
-                </ul>
-
-                <a href="/consultation" class="card-link">
-                    Learn More
-                    <span class="arrow">→</span>
-                </a>
 
             </div>
 
+            <div class="card-divider"></div>
 
-            <!-- Grooming -->
-            <div class="service-card visible">
+            <ul class="card-features">
+                <li>Certified Veterinarians</li>
+                <li>Health Checkups</li>
+                <li>Diet Consultation</li>
+            </ul>
 
-                <div class="card-top">
-                    <div class="card-icon">✂️</div>
-                    <span class="card-badge">
-                        Best Seller
-                    </span>
-                </div>
+            <div class="card-footer">
+                <span class="card-price">
+                    Starting at ₹499
+                </span>
 
-                <h3>Pet Grooming</h3>
-
-                <p>
-                    Keep your pets clean, fresh, and healthy with
-                    premium grooming and hygiene services.
-                </p>
-
-                <ul class="card-features">
-                    <li>Bath & Spa</li>
-                    <li>Hair Trimming</li>
-                    <li>Nail Care</li>
-                </ul>
-
-                <a href="/grooming" class="card-link">
-                    Learn More
-                    <span class="arrow">→</span>
+                <a href="/consultation" class="card-cta">
+                    Book Now
                 </a>
-
-            </div>
-
-
-            <!-- Boarding -->
-            <div class="service-card visible">
-
-                <div class="card-top">
-                    <div class="card-icon">🏠</div>
-                    <span class="card-badge">
-                        Safe Stay
-                    </span>
-                </div>
-
-                <h3>Pet Boarding</h3>
-
-                <p>
-                    Safe and comfortable boarding facilities for
-                    your pets when you're away from home.
-                </p>
-
-                <ul class="card-features">
-                    <li>24/7 Supervision</li>
-                    <li>Comfortable Environment</li>
-                    <li>Daily Activities</li>
-                </ul>
-
-                <a href="/boarding" class="card-link">
-                    Learn More
-                    <span class="arrow">→</span>
-                </a>
-
-            </div>
-
-
-            <!-- Training -->
-            <div class="service-card visible">
-
-                <div class="card-top">
-                    <div class="card-icon">🎾</div>
-                    <span class="card-badge">
-                        Expert
-                    </span>
-                </div>
-
-                <h3>Pet Training</h3>
-
-                <p>
-                    Professional training programs to improve
-                    your pet's obedience and behavior.
-                </p>
-
-                <ul class="card-features">
-                    <li>Behavior Training</li>
-                    <li>Basic Commands</li>
-                    <li>Social Development</li>
-                </ul>
-
-                <a href="/training" class="card-link">
-                    Learn More
-                    <span class="arrow">→</span>
-                </a>
-
-            </div>
-
-
-            <!-- Adoption -->
-            <div class="service-card visible">
-
-                <div class="card-top">
-                    <div class="card-icon">🐾</div>
-                    <span class="card-badge">
-                        Loving Homes
-                    </span>
-                </div>
-
-                <h3>Pet Adoption</h3>
-
-                <p>
-                    Find loving companions and give rescued pets
-                    a forever home with our adoption program.
-                </p>
-
-                <ul class="card-features">
-                    <li>Verified Pets</li>
-                    <li>Health Screening</li>
-                    <li>Easy Adoption</li>
-                </ul>
-
-                <a href="/adoption" class="card-link">
-                    Learn More
-                    <span class="arrow">→</span>
-                </a>
-
-            </div>
-
-
-            <!-- Emergency -->
-            <div class="service-card emergency visible">
-
-                <div class="card-top">
-                    <div class="card-icon">🚑</div>
-                    <span class="card-badge urgent">
-                        Emergency
-                    </span>
-                </div>
-
-                <h3>Emergency Care</h3>
-
-                <p>
-                    Immediate medical assistance for urgent
-                    pet health conditions anytime you need.
-                </p>
-
-                <ul class="card-features">
-                    <li>24/7 Availability</li>
-                    <li>Quick Response</li>
-                    <li>Critical Care</li>
-                </ul>
-
-                <a href="/emergency" class="card-link">
-                    Get Help
-                    <span class="arrow">→</span>
-                </a>
-
             </div>
 
         </div>
+    </div>
+
+
+    <!-- Pet Grooming -->
+    <div class="service-card">
+
+        <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=480&q=80" alt="Pet Grooming">
+        </div>
+
+        <div class="card-body">
+
+            <div class="card-header">
+
+                <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+
+                    <circle cx="6" cy="6" r="3"/>
+                    <circle cx="6" cy="18" r="3"/>
+                    <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+                    <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+                    <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+
+                </svg>
+
+                <div class="card-title-wrap">
+                    <h3>Pet Grooming</h3>
+
+                    <p class="card-subtitle">
+                        Keep your pets clean, fresh, and healthy
+                        with premium grooming and hygiene services.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="card-divider"></div>
+
+            <ul class="card-features">
+                <li>Bath & Spa</li>
+                <li>Hair Trimming</li>
+                <li>Nail Care</li>
+            </ul>
+
+            <div class="card-footer">
+                <span class="card-price">
+                    Starting at ₹799
+                </span>
+
+                <a href="/grooming" class="card-cta">
+                    Book Now
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Pet Boarding -->
+    <div class="service-card">
+
+        <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=480&q=80" alt="Pet Boarding">
+        </div>
+
+        <div class="card-body">
+
+            <div class="card-header">
+
+                <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+
+                </svg>
+
+                <div class="card-title-wrap">
+                    <h3>Pet Boarding</h3>
+
+                    <p class="card-subtitle">
+                        Safe and comfortable boarding facilities
+                        for your pets when you're away from home.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="card-divider"></div>
+
+            <ul class="card-features">
+                <li>24/7 Supervision</li>
+                <li>Comfortable Environment</li>
+                <li>Daily Activities</li>
+            </ul>
+
+            <div class="card-footer">
+                <span class="card-price">
+                    ₹499 per night
+                </span>
+
+                <a href="/boarding" class="card-cta">
+                    Book Now
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+<!-- Pet Training -->
+<div class="service-card">
+
+    <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=480&q=80"
+            alt="Pet Training">
+    </div>
+
+    <div class="card-body">
+
+        <div class="card-header">
+
+            <svg class="card-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+
+            </svg>
+
+            <div class="card-title-wrap">
+                <h3>Pet Training</h3>
+
+                <p class="card-subtitle">
+                    Professional training programs to improve your pet's
+                    obedience, social skills, and overall behavior.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card-divider"></div>
+
+        <ul class="card-features">
+            <li>Behavior Training</li>
+            <li>Basic Commands</li>
+            <li>Social Development</li>
+        </ul>
+
+        <div class="card-footer">
+            <span class="card-price">
+                Starting at ₹999
+            </span>
+
+            <a href="/training" class="card-cta">
+                Book Now
+            </a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Pet Adoption -->
+<div class="service-card">
+
+    <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=480&q=80"
+            alt="Pet Adoption">
+    </div>
+
+    <div class="card-body">
+
+        <div class="card-header">
+
+            <svg class="card-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+
+            </svg>
+
+            <div class="card-title-wrap">
+                <h3>Pet Adoption</h3>
+
+                <p class="card-subtitle">
+                    Find loving companions and give rescued pets
+                    a forever home with our trusted adoption network.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card-divider"></div>
+
+        <ul class="card-features">
+            <li>Verified Pets</li>
+            <li>Health Screening</li>
+            <li>Easy Adoption</li>
+        </ul>
+
+        <div class="card-footer">
+            <span class="card-price">
+                Free Registration
+            </span>
+
+            <a href="/adoption" class="card-cta">
+                Learn More
+            </a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Emergency Care -->
+<div class="service-card emergency">
+
+    <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=480&q=80"
+            alt="Emergency Care">
+    </div>
+
+    <div class="card-body">
+
+        <div class="card-header">
+
+            <svg class="card-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="color: var(--red);">
+
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+
+            </svg>
+
+            <div class="card-title-wrap">
+                <h3>Emergency Care</h3>
+
+                <p class="card-subtitle">
+                    Immediate medical assistance for urgent pet
+                    health conditions whenever you need help.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card-divider"></div>
+
+        <ul class="card-features">
+            <li>24/7 Availability</li>
+            <li>Quick Response</li>
+            <li>Critical Care</li>
+        </ul>
+
+        <div class="card-footer">
+            <span class="card-price" style="color: var(--red);">
+                Always Available
+            </span>
+
+            <a href="/emergency" class="card-cta">
+                Get Help Now
+            </a>
+        </div>
+
+    </div>
+</div>
+</div>
+
+        
 
     </section>
 
