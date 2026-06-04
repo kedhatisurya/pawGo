@@ -20,7 +20,7 @@
                 PawGo
             </a>
 
-            <button class="menu-toggle" id="menuToggle">
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -57,6 +57,21 @@
         </div>
     </nav>
 
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="/dashboard">Home</a>
+        <a href="/getServices" class="active">Services</a>
+        <a href="/store">Store</a>
+        <a href="/adoption">Adoption</a>
+        <a href="/veterinary">Veterinary Care</a>
+        <a href="/ai-assistant">AI Assistant</a>
+        <a href="/about">About</a>
+        <% if (user) { %>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/pawlogin.html">Login</a>
+            <a href="/pawsignup.html">Sign Up</a>
+        <% } %>
+    </div>
 
     <!-- ===== HERO SECTION ===== -->
     <section class="hero">
@@ -147,15 +162,7 @@
 
             <div class="card-header">
 
-                <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.7"
-                    stroke-linecap="round" stroke-linejoin="round">
-
-                    <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
-                    <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
-                    <circle cx="20" cy="10" r="2"/>
-
-                </svg>
+                
 
                 <div class="card-title-wrap">
                     <h3>Pet Consultation</h3>
@@ -201,17 +208,7 @@
 
             <div class="card-header">
 
-                <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.7"
-                    stroke-linecap="round" stroke-linejoin="round">
-
-                    <circle cx="6" cy="6" r="3"/>
-                    <circle cx="6" cy="18" r="3"/>
-                    <line x1="20" y1="4" x2="8.12" y2="15.88"/>
-                    <line x1="14.47" y1="14.48" x2="20" y2="20"/>
-                    <line x1="8.12" y1="8.12" x2="12" y2="12"/>
-
-                </svg>
+             
 
                 <div class="card-title-wrap">
                     <h3>Pet Grooming</h3>
@@ -257,14 +254,7 @@
 
             <div class="card-header">
 
-                <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.7"
-                    stroke-linecap="round" stroke-linejoin="round">
-
-                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                    <polyline points="9 22 9 12 15 12 15 22"/>
-
-                </svg>
+               
 
                 <div class="card-title-wrap">
                     <h3>Pet Boarding</h3>
@@ -311,18 +301,7 @@
 
         <div class="card-header">
 
-            <svg class="card-icon-svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-
-                <circle cx="12" cy="8" r="6"/>
-                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
-
-            </svg>
+            
 
             <div class="card-title-wrap">
                 <h3>Pet Training</h3>
@@ -369,17 +348,7 @@
 
         <div class="card-header">
 
-            <svg class="card-icon-svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-
-            </svg>
+           
 
             <div class="card-title-wrap">
                 <h3>Pet Adoption</h3>
@@ -426,20 +395,7 @@
 
         <div class="card-header">
 
-            <svg class="card-icon-svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                style="color: var(--red);">
-
-                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
-
-            </svg>
+           
 
             <div class="card-title-wrap">
                 <h3>Emergency Care</h3>
@@ -510,15 +466,15 @@
 
     <!-- ===== MOBILE MENU SCRIPT ===== -->
     <script>
-        const menuToggle = document.getElementById("menuToggle");
-        const navLinks = document.getElementById("navLinks");
-        const navAuth = document.getElementById("navAuth");
+        const hamburger = document.getElementById("hamburger");
+        const mobileMenu = document.getElementById("mobileMenu");
 
-        menuToggle.addEventListener("click", () => {
-            menuToggle.classList.toggle("open");
-            navLinks.classList.toggle("open");
-            navAuth.classList.toggle("open");
-        });
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("open");
+                mobileMenu.classList.toggle("show");
+            });
+        }
     </script>
 
 </body>

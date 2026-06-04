@@ -47,11 +47,15 @@ app.get("/guest", (req, res) => {
 
 });
 app.get('/', async (req, res) => {
+     if (!req.session.user) {
+            return res.render('dashboard', {
+                user: null,
+                pets: []
+            });
+        }
+    
 
-    if (!req.session.user) {
-        return res.redirect('/pawlogin.html');
-    }
-
+   
     try {
 
         const pets = await Pet.find({
@@ -74,11 +78,14 @@ app.get('/', async (req, res) => {
 });
 
 app.get('/dashboard', async (req, res) => {
+     if (!req.session.user) {
+            return res.render('dashboard', {
+                user: null,
+                pets: []
+            });
+        }
 
-    if (!req.session.user) {
-        return res.redirect('/pawlogin.html');
-    }
-
+   
     try {
 
         const pets = await Pet.find({

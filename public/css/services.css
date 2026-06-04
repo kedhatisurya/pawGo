@@ -151,24 +151,75 @@ body {
     box-shadow: none;
 }
 
-/* ===== MOBILE TOGGLE ===== */
+/* ===== HAMBURGER ===== */
+.hamburger,
 .menu-toggle {
     display: none;
     flex-direction: column;
     gap: 5px;
-    background: none;
+    background: transparent;
     border: none;
     cursor: pointer;
-    padding: 4px;
+    padding: 5px;
+    z-index: 1002;
 }
 
+.hamburger span,
 .menu-toggle span {
     display: block;
-    width: 22px;
-    height: 2px;
+    width: 26px;
+    height: 3px;
     background: white;
-    border-radius: 2px;
+    border-radius: 10px;
     transition: var(--transition);
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+    position: fixed;
+    top: 68px;
+    left: -100%;
+    width: 280px;
+    max-width: 90vw;
+    height: calc(100vh - 68px);
+    background: var(--navy-mid);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 7%;
+    overflow-y: auto;
+    z-index: 999;
+    transition: left 0.3s ease;
+}
+
+.mobile-menu.show { left: 0; }
+
+.mobile-menu a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.75);
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a.active {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+@media (max-width: 1100px) {
+    .hamburger,
+    .menu-toggle { display: flex; }
+    .nav-links,
+    .nav-auth { display: none; }
+}
+
+@media (min-width: 1101px) {
+    .hamburger,
+    .menu-toggle { display: none; }
 }
 
 /* ===== HERO SECTION ===== */

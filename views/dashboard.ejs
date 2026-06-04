@@ -31,6 +31,12 @@
             🐾 PawGo
         </div>
 
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
         <!-- Nav Links -->
         <ul class="navbar__links" role="list">
@@ -120,6 +126,23 @@
 
     </div>
     </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/dashboard">Home</a>
+      <a href="/getServices">Services</a>
+      <a href="/store">Store</a>
+      <a href="/adoption">Adoption</a>
+      <a href="/veterinary">Veterinary Care</a>
+      <a href="/ai-assistant">AI Assistant</a>
+      <a href="/about">About</a>
+      <% if (!user) { %>
+        <a href="/pawlogin.html">Login</a>
+        <a href="/pawsignup.html">Sign Up</a>
+      <% } %>
+        <a href="/profile">Profile</a>
+      <a href="/settings">Settings</a>
+      <a href="/logout">Logout</a>            
+    </div>
   </header>
 
   <!-- ==============================
@@ -561,20 +584,32 @@
     const profileDropdown =
         document.getElementById("profileDropdown");
 
-    profileToggle.addEventListener("click", () => {
-        profileDropdown.classList.toggle("show");
-    });
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    if (profileToggle && profileDropdown) {
+      profileToggle.addEventListener("click", () => {
+          profileDropdown.classList.toggle("show");
+      });
+    }
+
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("show");
+      });
+    }
 
     // Close dropdown when clicked outside
     document.addEventListener("click", (event) => {
-
-        if (
-            !profileToggle.contains(event.target) &&
-            !profileDropdown.contains(event.target)
-        ) {
-            profileDropdown.classList.remove("show");
+        if (profileToggle && profileDropdown) {
+            if (
+                !profileToggle.contains(event.target) &&
+                !profileDropdown.contains(event.target)
+            ) {
+                profileDropdown.classList.remove("show");
+            }
         }
-
     });
 
     </script>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>PawGo - About</title>
+
+    <link rel="stylesheet"
+        href="/css/about.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-paw">🐾</span>
+                PawGo
+            </a>
+
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- NAV LINKS -->
+            <div class="nav-links"
+                id="navLinks">
+
+                <li>
+                    <a href="/">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/getServices">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/store">
+                        Store
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/adoption">
+                        Adoption
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/veterinary">
+                        Veterinary Care
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/ai-assistant">
+                        AI Assistant
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/about"
+                        class="active">
+                        About
+                    </a>
+                </li>
+
+            </div>
+
+
+            <!-- AUTH BUTTONS -->
+            <div class="nav-auth"
+                id="navAuth">
+
+                <% if(user) { %>
+
+                    <a href="/profile"
+                        class="nav-btn secondary">
+
+                        Profile
+
+                    </a>
+
+                    <a href="/logout"
+                        class="nav-btn">
+
+                        Logout
+
+                    </a>
+
+                <% } else { %>
+
+                    <a href="/pawlogin.html"
+                        class="nav-btn secondary">
+
+                        Login
+
+                    </a>
+
+                    <a href="/signup"
+                        class="nav-btn">
+
+                        Get Started
+
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="/dashboard">Home</a>
+        <a href="/getServices">Services</a>
+        <a href="/store">Store</a>
+        <a href="/adoption">Adoption</a>
+        <a href="/veterinary">Veterinary Care</a>
+        <a href="/ai-assistant">AI Assistant</a>
+        <a href="/about" class="active">About</a>
+        <% if (user) { %>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/pawlogin.html">Login</a>
+            <a href="/pawsignup.html">Get Started</a>
+        <% } %>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+
+        <div class="hero-bg-dots"></div>
+
+        <div class="hero-orb hero-orb-1"></div>
+
+        <div class="hero-orb hero-orb-2"></div>
+
+        <div class="hero-inner">
+
+            <div class="hero-text">
+
+                <span class="hero-tag">
+
+                    Our Story
+
+                </span>
+
+                <h1>
+
+                    About PawGo 🐾
+
+                </h1>
+
+                <p class="hero-sub">
+
+                    Making pet care simple,
+                    trusted, and accessible
+                    for every pet parent —
+                    across every city in India.
+
+                </p>
+
+                <div class="hero-pills">
+
+                    <span>🐶 Dogs</span>
+
+                    <span>🐱 Cats</span>
+
+                    <span>🐦 Birds</span>
+
+                    <span>🐠 Aquatic</span>
+
+                    <span>🐹 Small Pets</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT HERO CARDS -->
+            <div class="hero-visual">
+
+                <div class="hero-card hero-card-main">
+
+                    <div class="hc-icon">
+                        🏥
+                    </div>
+
+                    <div>
+
+                        <div class="hc-title">
+                            Trusted Vets
+                        </div>
+
+                        <div class="hc-sub">
+                            Verified professionals
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-card hero-card-b">
+
+                    <div class="hc-icon">
+                        ⭐
+                    </div>
+
+                    <div>
+
+                        <div class="hc-title">
+                            Premium Care
+                        </div>
+
+                        <div class="hc-sub">
+                            Trusted by pet parents
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-card hero-card-c">
+
+                    <div class="hc-icon">
+                        🐾
+                    </div>
+
+                    <div>
+
+                        <div class="hc-title">
+                            Growing Community
+                        </div>
+
+                        <div class="hc-sub">
+                            Built for pet lovers
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-blob">
+
+                    <span>
+                        🐕
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO STATS -->
+        <div class="hero-stats">
+
+            <div class="stat">
+
+                <span class="stat-num">
+                    Trusted
+                </span>
+
+                <span class="stat-label">
+                    Pet Care
+                </span>
+
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat">
+
+                <span class="stat-num">
+                    Verified
+                </span>
+
+                <span class="stat-label">
+                    Experts
+                </span>
+
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat">
+
+                <span class="stat-num">
+                    6+
+                </span>
+
+                <span class="stat-label">
+                    Services
+                </span>
+
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat">
+
+                <span class="stat-num">
+                    24/7
+                </span>
+
+                <span class="stat-label">
+                    Support
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>    <!-- ===== MISSION ===== -->
+    <section class="mission">
+
+        <div class="section-header">
+
+            <span class="section-tag">
+                Why We Exist
+            </span>
+
+            <h2>
+                Our Mission
+            </h2>
+
+        </div>
+
+        <div class="mission-inner">
+
+            <div class="mission-text">
+
+                <p>
+                    PawGo was built with one vision —
+                    <strong>
+                        every pet deserves trusted,
+                        affordable, and accessible care.
+                    </strong>
+                </p>
+
+                <p>
+                    Finding reliable pet care in India
+                    is often confusing. Pet parents
+                    struggle to find verified vets,
+                    trusted boarding, quality grooming,
+                    and emergency help in one place.
+                </p>
+
+                <p>
+                    PawGo simplifies everything by
+                    bringing trusted pet services
+                    together on one premium platform.
+                </p>
+
+                <a href="/getServices"
+                    class="btn-primary">
+
+                    Explore Services →
+
+                </a>
+
+            </div>
+
+
+            <!-- MISSION CARDS -->
+            <div class="mission-cards">
+
+                <div class="mcard">
+
+                    <span class="mcard-icon">
+                        🎯
+                    </span>
+
+                    <h4>
+                        One Platform
+                    </h4>
+
+                    <p>
+                        All pet care services
+                        in one seamless place.
+                    </p>
+
+                </div>
+
+
+                <div class="mcard">
+
+                    <span class="mcard-icon">
+                        🔒
+                    </span>
+
+                    <h4>
+                        Verified Experts
+                    </h4>
+
+                    <p>
+                        Trusted professionals
+                        checked for quality
+                        and reliability.
+                    </p>
+
+                </div>
+
+
+                <div class="mcard">
+
+                    <span class="mcard-icon">
+                        💚
+                    </span>
+
+                    <h4>
+                        Pet-First
+                    </h4>
+
+                    <p>
+                        Every decision focuses
+                        on pet happiness and care.
+                    </p>
+
+                </div>
+
+
+                <div class="mcard">
+
+                    <span class="mcard-icon">
+                        🌍
+                    </span>
+
+                    <h4>
+                        Pan India Vision
+                    </h4>
+
+                    <p>
+                        Expanding trusted pet care
+                        across cities in India.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===== PROBLEM & SOLUTION ===== -->
+    <section class="ps-section">
+
+        <div class="section-header">
+
+            <span class="section-tag">
+                The Challenge We Solve
+            </span>
+
+            <h2>
+                Problem & Solution
+            </h2>
+
+        </div>
+
+
+        <div class="ps-grid">
+
+            <!-- PROBLEM -->
+            <div class="ps-card problem">
+
+                <div class="ps-card-tag">
+                    The Problem
+                </div>
+
+                <div class="ps-icon">
+                    😟
+                </div>
+
+                <h3>
+                    Pet care is fragmented
+                </h3>
+
+                <ul>
+
+                    <li>
+                        No centralised pet platform
+                    </li>
+
+                    <li>
+                        Hard to trust unknown providers
+                    </li>
+
+                    <li>
+                        No transparent pricing
+                    </li>
+
+                    <li>
+                        Emergency care is difficult
+                    </li>
+
+                    <li>
+                        Pet parents waste time searching
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SOLUTION -->
+            <div class="ps-card solution">
+
+                <div class="ps-card-tag">
+                    Our Solution
+                </div>
+
+                <div class="ps-icon">
+                    🚀
+                </div>
+
+                <h3>
+                    PawGo simplifies pet care
+                </h3>
+
+                <ul>
+
+                    <li>
+                        One trusted platform
+                    </li>
+
+                    <li>
+                        Verified service providers
+                    </li>
+
+                    <li>
+                        Transparent services
+                    </li>
+
+                    <li>
+                        Faster emergency help
+                    </li>
+
+                    <li>
+                        Better care experience
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===== SERVICES ===== -->
+    <section class="services-section">
+
+        <div class="section-header">
+
+            <span class="section-tag">
+                What We Offer
+            </span>
+
+            <h2>
+                Premium Pet Services
+            </h2>
+
+            <p>
+                Everything your pet needs —
+                all in one place.
+            </p>
+
+        </div>
+
+
+        <div class="sv-grid">
+
+            <div class="sv-card">
+
+                <div class="sv-emoji">
+                    🐶
+                </div>
+
+                <h4>
+                    Pet Grooming
+                </h4>
+
+                <p>
+                    Spa, bath, trimming
+                    and hygiene care.
+                </p>
+
+            </div>
+
+
+            <div class="sv-card">
+
+                <div class="sv-emoji">
+                    🏥
+                </div>
+
+                <h4>
+                    Veterinary Support
+                </h4>
+
+                <p>
+                    Trusted medical
+                    consultation and care.
+                </p>
+
+            </div>
+
+
+            <div class="sv-card">
+
+                <div class="sv-emoji">
+                    🏡
+                </div>
+
+                <h4>
+                    Pet Boarding
+                </h4>
+
+                <p>
+                    Comfortable stays
+                    while you're away.
+                </p>
+
+            </div>
+
+
+            <div class="sv-card">
+
+                <div class="sv-emoji">
+                    🚶
+                </div>
+
+                <h4>
+                    Pet Walking
+                </h4>
+
+                <p>
+                    Safe walks for
+                    active and healthy pets.
+                </p>
+
+            </div>
+
+
+            <div class="sv-card">
+
+                <div class="sv-emoji">
+                    🧑‍🏫
+                </div>
+
+                <h4>
+                    Pet Training
+                </h4>
+
+                <p>
+                    Behaviour and obedience
+                    improvement programs.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===== WHY CHOOSE US ===== -->
+    <section class="why-section">
+
+        <div class="why-inner">
+
+            <div class="section-header light">
+
+                <span class="section-tag light">
+                    Our Promise
+                </span>
+
+                <h2>
+                    Why Choose PawGo?
+                </h2>
+
+                <p>
+                    Built with trust,
+                    care, and convenience.
+                </p>
+
+            </div>
+
+
+            <div class="why-grid">
+
+                <div class="why-card">
+
+                    <div class="why-check">
+                        ✔
+                    </div>
+
+                    <h4>
+                        Verified Experts
+                    </h4>
+
+                    <p>
+                        Professionals verified
+                        for quality and trust.
+                    </p>
+
+                </div>
+
+
+                <div class="why-card">
+
+                    <div class="why-check">
+                        ✔
+                    </div>
+
+                    <h4>
+                        Secure Services
+                    </h4>
+
+                    <p>
+                        Safe bookings and
+                        protected information.
+                    </p>
+
+                </div>
+
+
+                <div class="why-card">
+
+                    <div class="why-check">
+                        ✔
+                    </div>
+
+                    <h4>
+                        Trusted Care
+                    </h4>
+
+                    <p>
+                        Built to make pet care
+                        easier and stress free.
+                    </p>
+
+                </div>
+
+
+                <div class="why-card">
+
+                    <div class="why-check">
+                        ✔
+                    </div>
+
+                    <h4>
+                        24/7 Support
+                    </h4>
+
+                    <p>
+                        Support whenever
+                        your pet needs help.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===== VISION ===== -->
+    <section class="vision-section">
+
+        <div class="vision-inner">
+
+            <div class="vision-text">
+
+                <span class="section-tag">
+                    Looking Ahead
+                </span>
+
+                <h2>
+                    Our Vision
+                </h2>
+
+                <p>
+                    We want PawGo to become
+                    India's most trusted
+                    pet care ecosystem.
+                </p>
+
+                <p>
+                    A future where every
+                    pet parent can instantly
+                    access trusted services.
+                </p>
+
+                <p>
+                    No confusion.
+                    No unsafe providers.
+                    Just better pet care.
+                </p>
+
+            </div>
+
+
+            <div class="vision-stats">
+
+                <div class="vs-item">
+
+                    <span class="vs-num">
+                        30M+
+                    </span>
+
+                    <span class="vs-label">
+                        Pet Owners
+                    </span>
+
+                </div>
+
+
+                <div class="vs-item">
+
+                    <span class="vs-num">
+                        50+
+                    </span>
+
+                    <span class="vs-label">
+                        Cities Goal
+                    </span>
+
+                </div>
+
+
+                <div class="vs-item">
+
+                    <span class="vs-num">
+                        ∞
+                    </span>
+
+                    <span class="vs-label">
+                        Better Care
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section">
+
+        <div class="cta-bg-dots"></div>
+
+        <div class="cta-inner">
+
+            <span class="section-tag light">
+                Get Started
+            </span>
+
+            <h2>
+                Ready to give your pet
+                the best care?
+            </h2>
+
+            <p>
+                Join thousands of happy
+                pet parents using PawGo.
+            </p>
+
+
+            <% if(user) { %>
+
+                <!-- LOGGED IN USER -->
+                <a href="/getServices"
+                    class="btn-primary large">
+
+                    Explore Services →
+
+                </a>
+
+            <% } else { %>
+
+                <!-- GUEST USER -->
+                <a href="/signup"
+                    class="btn-primary large">
+
+                    Get Started →
+
+                </a>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+
+        <p>
+            © 2026 PawGo.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- ===== MOBILE MENU SCRIPT ===== -->
+    <script>
+
+        const hamburger = document.getElementById("hamburger");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("open");
+                mobileMenu.classList.toggle("show");
+            });
+        }
+
+    </script>
+
+</body>
+</html>
