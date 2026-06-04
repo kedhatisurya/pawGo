@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Pets | PawGo</title>
+
+    <link rel="stylesheet" href="/css/services.css">
+    <link rel="stylesheet" href="/css/viewPet.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-paw">🐾</span>
+                PawGo
+            </a>
+
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <li><a href="/dashboard">Home</a></li>
+                <li><a href="/getServices">Services</a></li>
+                <li><a href="/store">Store</a></li>
+                <li><a href="/adoption">Adoption</a></li>
+                <li><a href="/veterinary">Veterinary Care</a></li>
+                <li><a href="/viewpet" class="active">My Pets</a></li>
+                <li><a href="/lost-found">Lost &amp; Found</a></li>
+                <li><a href="/ai-assistant">AI Assistant</a></li>
+                <li><a href="/about">About</a></li>
+            </div>
+
+            <div class="nav-auth" id="navAuth">
+                <% if(user) { %>
+                    <a href="/profile" class="nav-btn secondary">Profile</a>
+                    <a href="/logout" class="nav-btn">Logout</a>
+                <% } else { %>
+                    <a href="/pawlogin.html" class="nav-btn secondary">Login</a>
+                    <a href="/pawsignup.html" class="nav-btn">Get Started</a>
+                <% } %>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="/dashboard">Home</a>
+        <a href="/getServices">Services</a>
+        <a href="/store">Store</a>
+        <a href="/adoption">Adoption</a>
+        <a href="/veterinary">Veterinary Care</a>
+        <a href="/viewpet" class="active">My Pets</a>
+        <a href="/lost-found">Lost &amp; Found</a>
+        <a href="/ai-assistant">AI Assistant</a>
+        <a href="/about">About</a>
+        <% if (user) { %>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/pawlogin.html">Login</a>
+            <a href="/pawsignup.html">Get Started</a>
+        <% } %>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+
+        <!-- Floating paws -->
+        <div class="hero__decor">
+
+            <span class="hero__paw hero__paw--1">
+                🐾
+            </span>
+
+            <span class="hero__paw hero__paw--2">
+                🐾
+            </span>
+
+            <span class="hero__paw hero__paw--3">
+                🐾
+            </span>
+
+            <span class="hero__paw hero__paw--4">
+                🐾
+            </span>
+
+        </div>
+
+        <div class="container hero__inner">
+
+            <!-- Left -->
+            <div class="hero__content">
+
+                <div class="hero__badge">
+                    <i class="fa-solid fa-paw"></i>
+                    PawGo Pet Family
+                </div>
+
+                <h1 class="hero__title">
+                    “Pets leave paw prints on our hearts.”
+                </h1>
+
+                <p class="hero__subtitle">
+                    Manage all your furry family members
+                    in one beautiful place with PawGo.
+                </p>
+
+            </div>
+
+            <!-- Right -->
+            <div class="hero__action">
+
+                <a
+                    href="/addpet"
+                    class="hero__add-btn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Pet
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+        <div class="container">
+
+            <% if(pets && pets.length > 0) { %>
+
+                <!-- Section Header -->
+                <div class="section-header">
+
+                    <h2 class="section-title">
+                        Your Pet Family
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Manage and explore your
+                        registered furry companions
+                    </p>
+
+                </div>
+
+                <!-- Pets Container -->
+                <div class="pets-container">
+
+                    <% pets.forEach((pet) => { %>
+
+                        <!-- Pet Card -->
+                        <article class="pet-card">
+
+                            <!-- Left Image -->
+                            <div class="pet-card__image-wrap">
+                              <img
+    src="<%= pet.petPhoto %>"
+    alt="<%= pet.petName %>"
+    class="pet-card__image"
+/>
+
+                                <div class="pet-card__type">
+                                    <% if(pet.petType === "Dog") { %>
+                                        🐶 Dog
+                                    <% } else if(pet.petType === "Cat") { %>
+                                        🐱 Cat
+                                    <% } else if(pet.petType === "Bird") { %>
+                                        🐦 Bird
+                                    <% } else { %>
+                                        🐾 Other
+                                    <% } %>
+                                </div>
+
+                            </div>
+
+                            <!-- Right Content -->
+                            <div class="pet-card__content">
+
+                                <div class="pet-card__top">
+
+                                    <div>
+                                        <h3 class="pet-card__name">
+                                            <%= pet.petName %>
+                                        </h3>
+
+                                        <p class="pet-card__breed">
+                                            <%= pet.breed %>
+                                        </p>
+                                    </div>
+
+                                    <div class="pet-card__meta">
+
+                                        <div class="meta-chip">
+                                            <i class="fa-solid fa-cake-candles"></i>
+                                            <span>
+                                                <%= pet.age %> yrs
+                                            </span>
+                                        </div>
+
+                                    <div class="meta-chip">
+                                        <i class="fa-solid fa-weight-scale"></i>
+                                        <span>
+                                            <%= pet.weight %> kg
+                                        </span>
+                                    </div>
+
+                                        <div class="meta-chip">
+                                            <i class="fa-solid fa-venus-mars"></i>
+                                            <span>
+                                                <%= pet.gender %>
+                                            </span>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- Vaccination -->
+                                <div class="pet-card__vaccination">
+
+                                    <% if(
+                                        pet.vaccinationStatus ===
+                                        "Vaccinated"
+                                    ) { %>
+
+                                        <span
+                                            class="vaccination-badge vaccination-badge--yes"
+                                        >
+                                            <i class="fa-solid fa-shield-dog"></i>
+                                            Vaccinated
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span
+                                            class="vaccination-badge vaccination-badge--no"
+                                        >
+                                            <i class="fa-solid fa-triangle-exclamation"></i>
+                                            Not Vaccinated
+                                        </span>
+
+                                    <% } %>
+
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="pet-card__actions">
+
+                                    <a
+                                        href="/pet/<%= pet._id %>"
+                                        class="pet-btn pet-btn--view"
+                                    >
+                                        <i class="fa-solid fa-eye"></i>
+                                        View Details
+                                    </a>
+
+                                    <a
+                                        href="/pet/<%= pet._id %>/edit"
+                                        class="pet-btn pet-btn--edit"
+                                    >
+                                        <i class="fa-solid fa-pen"></i>
+                                        Edit
+                                    </a>
+
+                                </div>
+
+                            </div>
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } else { %>
+
+                <!-- ================= EMPTY STATE ================= -->
+
+                <section class="empty-state">
+
+                    <div class="empty-state__card">
+
+                        <div class="empty-state__icon-wrap">
+                            🐾
+                        </div>
+
+                        <h2 class="empty-state__title">
+                            No Pets Added Yet
+                        </h2>
+
+                        <p class="empty-state__subtitle">
+                            Your furry family is waiting.
+                            Register your first pet and
+                            begin their PawGo journey.
+                        </p>
+
+                        <div class="empty-state__features">
+
+                            <div class="empty-feature">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Health Tracking
+                            </div>
+
+                            <div class="empty-feature">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                Easy Bookings
+                            </div>
+
+                            <div class="empty-feature">
+                                <i class="fa-solid fa-bell"></i>
+                                Smart Reminders
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="/addPet"
+                            class="empty-state__btn"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                            Add Your First Pet
+                        </a>
+
+                    </div>
+
+                </section>
+
+            <% } %>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="container footer__inner">
+
+            <div class="footer__logo">
+                🐾 PawGo
+            </div>
+
+            <div class="footer__copy">
+                © 2026 PawGo.
+                Because your pet deserves the best.
+            </div>
+
+            <div class="footer__links">
+                <a href="#">
+                    Privacy
+                </a>
+
+                <a href="#">
+                    Support
+                </a>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('open');
+                mobileMenu.classList.toggle('show');
+            });
+        }
+
+    </script>
+
+</body>
+</html>

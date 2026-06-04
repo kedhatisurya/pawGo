@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pets | PawGo</title>
+    <link rel="stylesheet" href="/css/addPet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="navbar__inner">
+
+            <a href="/" class="navbar__logo">
+                <span class="navbar__logo-icon">🐾</span>
+                <span class="navbar__logo-text">PawGo</span>
+            </a>
+
+            <nav class="navbar__links">
+                <a href="/dashboard" class="navbar__link">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+                <a href="/mypets" class="navbar__link navbar__link--active">
+                    <i class="fa-solid fa-paw"></i>
+                    My Pets
+                </a>
+                <a href="/services" class="navbar__link">
+                    <i class="fa-solid fa-scissors"></i>
+                    Services
+                </a>
+            </nav>
+
+            <div class="navbar__right">
+                <div class="navbar__welcome">
+                    <div class="navbar__avatar">A</div>
+                    <span>Welcome, <strong>Alex</strong></span>
+                </div>
+                <a href="/logout" class="navbar__btn-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </div>
+
+            <button class="navbar__hamburger" id="hamburgerBtn">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div class="navbar__drawer" id="mobileDrawer">
+            <div class="drawer__welcome">Welcome, <strong>Alex</strong></div>
+            <a href="/dashboard" class="drawer__link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="/mypets" class="drawer__link drawer__link--active"><i class="fa-solid fa-paw"></i> My Pets</a>
+            <a href="/logout" class="drawer__link drawer__link--logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="hero__bg-paws">
+            <span class="bg-paw bp-1">🐾</span>
+            <span class="bg-paw bp-2">🐾</span>
+            <span class="bg-paw bp-3">🐾</span>
+            <span class="bg-paw bp-4">🐾</span>
+            <span class="bg-paw bp-5">🐾</span>
+        </div>
+
+        <div class="hero__inner">
+            <div class="hero__badge">
+                <i class="fa-solid fa-paw"></i>
+                PawGo Pet Profiles
+            </div>
+            <h1 class="hero__title">My Pets</h1>
+            <p class="hero__subtitle">Manage your furry family members — all in one beautiful place.</p>
+            <div class="hero__stats">
+                <div class="hero__stat">
+                    <span class="hero__stat-num">2</span>
+                    <span class="hero__stat-label">Registered</span>
+                </div>
+                <div class="hero__stat-divider"></div>
+                <div class="hero__stat">
+                    <span class="hero__stat-num">2</span>
+                    <span class="hero__stat-label">Vaccinated</span>
+                </div>
+                <div class="hero__stat-divider"></div>
+                <div class="hero__stat">
+                    <span class="hero__stat-num">0</span>
+                    <span class="hero__stat-label">Bookings</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MAIN — REGISTERED STATE ================= -->
+    <main class="main">
+        <div class="container">
+
+            <div class="section-header">
+                <h2 class="section-title">Your Pet Family</h2>
+                <p class="section-subtitle">Tap a card to explore or manage your pet's profile</p>
+            </div>
+
+            <div class="pets-grid">
+
+                <!-- ---- PET CARD: Bruno ---- -->
+                <article class="pet-card" style="--card-accent:#3B7D5E;">
+
+                    <div class="pet-card__glow"></div>
+
+                    <div class="pet-card__img-wrap">
+                        <img
+                            src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=300&fit=crop"
+                            alt="Bruno"
+                            class="pet-card__img"
+                        >
+                        <div class="pet-card__badge">
+                            🐶 Dog
+                        </div>
+                        <div class="pet-card__vacc pet-card__vacc--yes">
+                            <i class="fa-solid fa-shield-halved"></i> Vaccinated
+                        </div>
+                    </div>
+
+                    <div class="pet-card__body">
+
+                        <div class="pet-card__name-row">
+                            <h3 class="pet-card__name">Bruno</h3>
+                            <span class="pet-card__breed">Golden Retriever</span>
+                        </div>
+
+                        <div class="pet-card__meta">
+                            <div class="meta-chip">
+                                <i class="fa-solid fa-cake-candles"></i>
+                                <span>3 yrs</span>
+                            </div>
+                            <div class="meta-chip">
+                                <i class="fa-solid fa-weight-scale"></i>
+                                <span>28 kg</span>
+                            </div>
+                            <div class="meta-chip">
+                                <i class="fa-solid fa-mars"></i>
+                                <span>Male</span>
+                            </div>
+                        </div>
+
+                        <div class="pet-card__health">
+                            <div class="health-bar-label">
+                                <span>Health Score</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="health-bar">
+                                <div class="health-bar__fill" style="width:92%"></div>
+                            </div>
+                        </div>
+
+                        <div class="pet-card__actions">
+                            <a href="/pet/bruno" class="pet-btn pet-btn--view">
+                                <i class="fa-solid fa-eye"></i>
+                                View Details
+                            </a>
+                            <a href="/pet/bruno/edit" class="pet-btn pet-btn--edit">
+                                <i class="fa-solid fa-pen"></i>
+                                Edit
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- ---- PET CARD: Luna ---- -->
+                <article class="pet-card" style="--card-accent:#0f3060;">
+
+                    <div class="pet-card__glow"></div>
+
+                    <div class="pet-card__img-wrap">
+                        <img
+                            src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=300&fit=crop"
+                            alt="Luna"
+                            class="pet-card__img"
+                        >
+                        <div class="pet-card__badge">
+                            🐱 Cat
+                        </div>
+                        <div class="pet-card__vacc pet-card__vacc--yes">
+                            <i class="fa-solid fa-shield-halved"></i> Vaccinated
+                        </div>
+                    </div>
+
+                    <div class="pet-card__body">
+
+                        <div class="pet-card__name-row">
+                            <h3 class="pet-card__name">Luna</h3>
+                            <span class="pet-card__breed">Persian Cat</span>
+                        </div>
+
+                        <div class="pet-card__meta">
+                            <div class="meta-chip">
+                                <i class="fa-solid fa-cake-candles"></i>
+                                <span>2 yrs</span>
+                            </div>
+                            <div class="meta-chip">
+                                <i class="fa-solid fa-weight-scale"></i>
+                                <span>4 kg</span>
+                            </div>
+                            <div class="meta-chip">
+                                <i class="fa-solid fa-venus"></i>
+                                <span>Female</span>
+                            </div>
+                        </div>
+
+                        <div class="pet-card__health">
+                            <div class="health-bar-label">
+                                <span>Health Score</span>
+                                <span>87%</span>
+                            </div>
+                            <div class="health-bar">
+                                <div class="health-bar__fill" style="width:87%"></div>
+                            </div>
+                        </div>
+
+                        <div class="pet-card__actions">
+                            <a href="/pet/luna" class="pet-btn pet-btn--view">
+                                <i class="fa-solid fa-eye"></i>
+                                View Details
+                            </a>
+                            <a href="/pet/luna/edit" class="pet-btn pet-btn--edit">
+                                <i class="fa-solid fa-pen"></i>
+                                Edit
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- ---- ADD NEW PET CARD ---- -->
+                <article class="pet-card pet-card--add">
+                    <div class="pet-card__add-inner">
+                        <div class="add-card__icon-ring">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <h3 class="add-card__title">Add New Pet</h3>
+                        <p class="add-card__desc">Register another furry family member to PawGo</p>
+                        <a href="/addPet" class="add-card__btn">
+                            <i class="fa-solid fa-paw"></i>
+                            Get Started
+                        </a>
+                    </div>
+                    <div class="add-card__paws">
+                        <span>🐾</span>
+                        <span>🐾</span>
+                        <span>🐾</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= EMPTY STATE (toggle class 'page--empty' on body to see) ================= -->
+    <!--
+        To preview empty state, add class "page--empty" to <body>
+        and remove the main block above, OR handle via server-side templating.
+    -->
+    <section class="empty-state" id="emptyState">
+        <div class="empty-state__bg-paws">
+            <span class="ebp ebp-1">🐾</span>
+            <span class="ebp ebp-2">🐾</span>
+            <span class="ebp ebp-3">🐾</span>
+            <span class="ebp ebp-4">🐾</span>
+        </div>
+        <div class="container">
+            <div class="empty-card">
+                <div class="empty-card__glow"></div>
+                <div class="empty-card__illo">
+                    <div class="illo-circle">
+                        <span class="illo-emoji">🐾</span>
+                        <span class="illo-float illo-float--1">🐶</span>
+                        <span class="illo-float illo-float--2">🐱</span>
+                        <span class="illo-float illo-float--3">🐦</span>
+                    </div>
+                </div>
+                <h2 class="empty-card__title">No Pets Added Yet</h2>
+                <p class="empty-card__desc">
+                    Your pet family is waiting! Add your first furry friend and unlock premium care, tracking, and booking features.
+                </p>
+                <a href="/addPet" class="empty-card__btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Your First Pet
+                </a>
+                <div class="empty-card__features">
+                    <div class="empty-feat">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Health Tracking</span>
+                    </div>
+                    <div class="empty-feat">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Easy Booking</span>
+                    </div>
+                    <div class="empty-feat">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Smart Reminders</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__logo">🐾 PawGo</div>
+            <div class="footer__copy">© 2026 PawGo. Because your pet deserves the best.</div>
+            <div class="footer__links">
+                <a href="#">Privacy</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const hamburger = document.getElementById('hamburgerBtn');
+        const drawer = document.getElementById('mobileDrawer');
+        hamburger?.addEventListener('click', () => {
+            hamburger.classList.toggle('is-active');
+            drawer.classList.toggle('is-open');
+        });
+
+        // Demo toggle: press 'E' to preview empty state
+        document.addEventListener('keydown', e => {
+            if (e.key === 'e' || e.key === 'E') {
+                document.body.classList.toggle('page--empty');
+            }
+        });
+    </script>
+
+</body>
+</html>

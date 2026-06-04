@@ -1174,7 +1174,12 @@ body {
 }
 
 @media (max-width: 1100px) {
+    .logo{
+        font-size:23px;
+        font-weight:700;
+    }
     .hamburger,
+    
     .menu-toggle { display: flex; }
     .nav-links,
     .nav-auth { display: none; }

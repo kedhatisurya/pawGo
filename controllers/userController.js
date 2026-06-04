@@ -1,7 +1,20 @@
-const addPet=(req,res,next)=>{
-    res.render("addpet",{
+const path=require('path');
+const rootDir=require('../utils/utilpath');
+const addPet=(req,res,nect)=>{
+    res.render("addPet",{
         user:req.session.user
     });
+}
+const viewPet= async(req,res,next)=>{
+
+   const pet=await Pet.find({owner:req.session.user.id})
+   
+  
+    res.render("viewPet",{
+        pets:pet,
+        user:req.session.user
+    
+    })
 }
 const Pet=require('../model/pet');
 const storePetDetails= async(req,res,next)=>{
@@ -59,6 +72,7 @@ const getServices=(req,res,next)=>{
 
 module.exports={
     addPet,
+    viewPet,
     storePetDetails,
     getServices
 }

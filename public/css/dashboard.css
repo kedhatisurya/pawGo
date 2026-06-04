@@ -151,6 +151,7 @@
       display: flex;
       align-items: center;
       gap: 9px;
+      
       flex-shrink: 0;
       margin-left: 6px;
     }
@@ -973,9 +974,11 @@
 
 @media (min-width: 1101px) {
     .hamburger { display: none; }
+  
 }
 
 @media (max-width: 768px) {
+   
     .hero__headline { font-size: 38px; }
     .hero__stats { flex-direction: column; gap: 20px; }
 }
@@ -985,6 +988,364 @@
    
     .hero__headline { font-size: 2rem; }
     .profile-dropdown { width: 240px; right: -20px; }
+}
+/* =========================================
+   IMPROVED NAVBAR
+========================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: var(--cream);
+    border-bottom: 1px solid rgba(10,37,64,.06);
+
+    box-shadow:
+        0 2px 18px rgba(10,37,64,.06);
+
+    padding: 0 5%;
+}
+
+.navbar__inner {
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: var(--navy);
+
+    font-size: 1.45rem;
+    font-weight: 800;
+
+    flex-shrink: 0;
+
+    margin: 0; /* removed weird margin-left */
+}
+
+.logo-icon {
+    font-size: 1.4rem;
+}
+
+/* =========================
+   CENTER NAV LINKS
+========================= */
+
+.navbar__links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    flex: 1;
+}
+
+.navbar__links a {
+    position: relative;
+
+    padding: 10px 16px;
+
+    border-radius: 14px;
+
+    font-size: .92rem;
+    font-weight: 600;
+
+    color: var(--navy);
+
+    transition: var(--transition);
+}
+
+.navbar__links a:hover,
+.navbar__links a.active {
+    color: var(--green);
+    background:
+        rgba(59,125,94,.08);
+}
+
+/* subtle underline animation */
+
+.navbar__links a::after {
+    content: '';
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 5px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--green);
+
+    border-radius: 999px;
+
+    transform:
+        translateX(-50%);
+
+    transition:
+        width .28s ease;
+}
+
+.navbar__links a:hover::after,
+.navbar__links a.active::after {
+    width: 45%;
+}
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.navbar__right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    flex-shrink: 0;
+}
+
+/* guest buttons */
+
+.guest-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-wrapper {
+    position: relative;
+}
+
+.profile-avatar {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    border: 2px solid transparent;
+
+    box-shadow:
+        var(--shadow-sm);
+
+    transition:
+        var(--transition);
+}
+
+.profile-avatar:hover {
+    border-color:
+        var(--navy);
+
+    transform:
+        translateY(-2px);
+}
+
+/* dropdown */
+
+.profile-dropdown {
+    position: absolute;
+
+    top: calc(100% + 14px);
+    right: 0;
+
+    width: 280px;
+
+    background: white;
+
+    border-radius:
+        22px;
+
+    box-shadow:
+        var(--shadow-lg);
+
+    padding: 18px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+        translateY(-10px);
+
+    transition:
+        .28s ease;
+
+    z-index: 1000;
+}
+
+.profile-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+        translateY(0);
+}
+
+/* =========================
+   HAMBURGER
+========================= */
+
+.hamburger {
+    display: none;
+
+    flex-direction: column;
+    gap: 5px;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 26px;
+    height: 3px;
+
+    background:
+        var(--navy);
+
+    border-radius: 999px;
+
+    transition:
+        var(--transition);
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu {
+    position: fixed;
+
+    top: 72px;
+    left: -100%;
+
+    width: 280px;
+    max-width: 90vw;
+
+    height:
+        calc(100vh - 72px);
+
+    background:
+        var(--cream);
+
+    box-shadow:
+        0 10px 30px rgba(10,37,64,0.12);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    padding: 22px;
+
+    overflow-y: auto;
+
+    transition:
+        left .3s ease;
+
+    z-index: 999;
+}
+
+.mobile-menu.show {
+    left: 0;
+}
+
+.mobile-menu a {
+    padding: 14px 16px;
+
+    border-radius:
+        var(--radius-sm);
+
+    font-size: .95rem;
+    font-weight: 600;
+
+    color:
+        var(--navy);
+
+    transition:
+        var(--transition);
+}
+
+.mobile-menu a:hover,
+.mobile-menu a.active {
+    background:
+        var(--bg-light);
+
+    color:
+        var(--green);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+   .logo{
+       margin-left: 18px;
+                font-size: 23px;
+    font-weight: 800;
+
+    }
+
+    .navbar__links,
+    .guest-buttons,
+    .profile-wrapper {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .navbar__inner {
+        height: 68px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    
+
+    .profile-dropdown {
+        width: 240px;
+        right: -10px;
+    }
 }
 
 
