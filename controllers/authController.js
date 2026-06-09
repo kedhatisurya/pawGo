@@ -1,70 +1,314 @@
 const path = require('path');
-const user = require('../model/usermodel');
+const User = require('../model/usermodel');
 const bcrypt = require('bcrypt');
 const Pet = require('../model/pet');
+const { validationResult } = require('express-validator');
 
 const rootDir =
 require('../utils/utilPath');
 
+
+// ==========================
+// GET AUTH PAGE
+// ==========================
+const getAuth = (req, res) => {
+
+    res.render('auth', {
+        activeTab: 'signin',
+        oldInput: {},
+        signupErrors: {},
+        loginError: null
+    });
+
+};
+
+
+// ==========================
+// LOGIN
+// ==========================
 const postLogin =
+async (req, res, next) => {
+
+    try {
+
+        const {
+            email,
+            password
+        } = req.body;
+
+
+        const existingUser =
+        await User.findOne({
+            email
+        });
+
+
+        // USER DOESN'T EXIST
+        if (!existingUser) {
+
+            return res.render(
+                'auth',
+                {
+                    activeTab: 'signin',
+                    oldInput: req.body,
+                    signupErrors: {},
+                    loginError:
+                    "User doesn't exist"
+                }
+            );
+
+        }
+
+
+        // PASSWORD CHECK
+        const isMatch =
+        await bcrypt.compare(
+            password,
+            existingUser.password
+        );
+
+
+        // INVALID PASSWORD
+        if (!isMatch) {
+
+            return res.render(
+                'auth',
+                {
+                    activeTab: 'signin',
+                    oldInput: {
+                        email
+                    },
+                    signupErrors: {},
+                    loginError:
+                    'Invalid credentials'
+                }
+            );
+
+        }
+
+
+        // CREATE SESSION
+        req.session.user = {
+            id:
+            existingUser._id,
+
+            name:
+            existingUser.name,
+
+            email:
+            existingUser.email
+        };
+
+
+        const pets =
+        await Pet.find({
+            owner:
+            req.session.user.id
+        });
+
+
+        // SUCCESS LOGIN
+        res.render(
+            'dashboard',
+            {
+                user:
+                req.session.user || null,
+
+                pets:
+                pets
+            }
+        );
+
+    }
+
+    catch (err) {
+
+        console.log(err);
+        next(err);
+
+    }
+
+};
+
+
+// ==========================
+// SIGNUP
+// ==========================
+const postSignup =
 async (req, res) => {
 
-    const { email, password }
-    = req.body;
+    try {
 
-    const existingUser =
-    await user.findOne({ email });
+        const {
+            name,
+            email,
+            password
+        } = req.body;
 
-    if (!existingUser) {
-        return res
-        .status(404)
-        .send('User not found');
-    }
 
-    const isMatch =
-    await bcrypt.compare(
-        password,
-        existingUser.password
-    );
+        const errors =
+        validationResult(req);
 
-    if (!isMatch) {
-        return res
-        .status(400)
-        .send('Invalid password');
-    }
-    // CREATE SESSION
-    req.session.user = {
-        id: existingUser._id,
-        name: existingUser.name,
-        email: existingUser.email
-    };
+        const formattedErrors = {};
 
-     const pets = await Pet.find({
-            owner: req.session.user.id
+
+        // EXPRESS VALIDATOR ERRORS
+        if (!errors.isEmpty()) {
+
+            errors.array().forEach(
+                error => {
+
+                formattedErrors[
+                    error.path
+                ] =
+                error.msg;
+
+            });
+
+            return res.render(
+                'auth',
+                {
+                    activeTab:
+                    'signup',
+
+                    oldInput:
+                    req.body,
+
+                    signupErrors:
+                    formattedErrors,
+
+                    loginError:
+                    null
+                }
+            );
+
+        }
+
+
+        // CHECK EXISTING USER
+        const existingUser =
+        await User.findOne({
+            email
         });
-    // Success
-    res.render("dashboard", {
-        user: req.session.user || null,
-        pets: pets
-    });
-    
-};
-const logout = (req, res, next) => {
 
-    req.session.destroy((err) => {
+
+        if (existingUser) {
+
+            return res.render(
+                'auth',
+                {
+                    activeTab:
+                    'signup',
+
+                    oldInput:
+                    req.body,
+
+                    signupErrors:
+                    {
+                        email:
+                        'Email already exists'
+                    },
+
+                    loginError:
+                    null
+                }
+            );
+
+        }
+
+
+        // HASH PASSWORD
+        const hashedPassword =
+        await bcrypt.hash(
+            password,
+            12
+        );
+
+
+        // CREATE USER
+        const newUser =
+        new User({
+
+            name,
+            email,
+
+            password:
+            hashedPassword
+
+        });
+
+
+        await newUser.save();
+
+
+        // SUCCESS
+        return res.render(
+            'auth',
+            {
+                activeTab:
+                'signin',
+
+                oldInput:
+                {},
+
+                signupErrors:
+                {},
+
+                loginError:
+                'Account created successfully. Please sign in.'
+            }
+        );
+
+    }
+
+    catch (err) {
+
+        console.log(err);
+
+        res.redirect(
+            '/auth'
+        );
+
+    }
+
+};
+
+
+// ==========================
+// LOGOUT
+// ==========================
+const logout =
+(req, res, next) => {
+
+    req.session.destroy(
+        (err) => {
 
         if (err) {
             return next(err);
         }
-        console.log("Session destroyed successfully");
-        res.clearCookie('connect.sid');
-        res.redirect('/pawlogin.html');
+
+        console.log(
+            'Session destroyed successfully'
+        );
+
+        res.clearCookie(
+            'connect.sid'
+        );
+
+        res.redirect(
+            '/auth'
+        );
 
     });
 
 };
 
+
 module.exports = {
+
+    getAuth,
     postLogin,
+    postSignup,
     logout
+
 };

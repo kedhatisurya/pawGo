@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawGo Authentication</title>
+
+    <link rel="stylesheet" href="/css/auth.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+        <div class="paw-bg-dots">
+            <span>🐾</span>
+            <span>🐾</span>
+            <span>🐾</span>
+            <span>🐾</span>
+            <span>🐾</span>
+            <span>🐾</span>
+        </div>
+
+        <!-- Logo -->
+        <a class="logo" href="/">
+            <div class="logo-icon">🐾</div>
+            <span class="logo-text">PawGo</span>
+        </a>
+
+        <!-- Pet Illustration -->
+        <div class="pet-illustration">
+
+            <!-- Cat SVG (Signup) -->
+            <svg id="catSvg"
+                 class="pet-svg <%= activeTab === 'signup' ? '' : 'hidden' %>"
+                 viewBox="0 0 140 140"
+                 fill="none">
+
+                <ellipse cx="70" cy="98" rx="36" ry="30" fill="#c8934a"/>
+                <ellipse cx="70" cy="104" rx="20" ry="18" fill="#e8c07a"/>
+
+                <circle cx="70" cy="62" r="30" fill="#c8934a"/>
+
+                <polygon points="44,40 50,20 60,42" fill="#c8934a"/>
+                <polygon points="96,40 90,20 80,42" fill="#c8934a"/>
+
+                <polygon points="46,38 50,24 58,40" fill="#e8908a"/>
+                <polygon points="94,38 90,24 82,40" fill="#e8908a"/>
+
+                <circle cx="58" cy="60" r="7" fill="#fff"/>
+                <circle cx="82" cy="60" r="7" fill="#fff"/>
+
+                <circle cx="59" cy="60" r="4" fill="#3a7a4a"/>
+                <circle cx="83" cy="60" r="4" fill="#3a7a4a"/>
+
+                <ellipse cx="70" cy="71" rx="5" ry="3.5" fill="#e0706a"/>
+
+                <path d="M65 73 Q70 78 75 73"
+                      stroke="#e0706a"
+                      stroke-width="1.5"
+                      fill="none"/>
+
+                <ellipse cx="70" cy="92" rx="16" ry="5" fill="#d4832a"/>
+                <circle cx="70" cy="95" r="4" fill="#f5c842"/>
+            </svg>
+
+            <!-- Dog SVG (Signin) -->
+            <svg id="dogSvg"
+                 class="pet-svg <%= activeTab === 'signin' ? '' : 'hidden' %>"
+                 viewBox="0 0 140 140"
+                 fill="none">
+
+                <ellipse cx="70" cy="100" rx="36" ry="28" fill="#c8934a"/>
+                <ellipse cx="70" cy="106" rx="21" ry="17" fill="#e8c07a"/>
+
+                <circle cx="70" cy="60" r="31" fill="#c8934a"/>
+
+                <ellipse cx="70" cy="74" rx="16" ry="11" fill="#e8b06a"/>
+
+                <ellipse cx="40"
+                         cy="60"
+                         rx="13"
+                         ry="20"
+                         fill="#b07030"/>
+
+                <ellipse cx="100"
+                         cy="60"
+                         rx="13"
+                         ry="20"
+                         fill="#b07030"/>
+
+                <circle cx="58" cy="56" r="7" fill="#fff"/>
+                <circle cx="82" cy="56" r="7" fill="#fff"/>
+
+                <circle cx="59" cy="57" r="4.5" fill="#5c3a1e"/>
+                <circle cx="83" cy="57" r="4.5" fill="#5c3a1e"/>
+
+                <ellipse cx="70" cy="69" rx="7" ry="5" fill="#2d1a0e"/>
+
+                <path d="M62 75 Q70 81 78 75"
+                      stroke="#8a5a30"
+                      stroke-width="1.5"
+                      fill="none"/>
+
+                <path d="M52 90 Q70 96 88 90"
+                      stroke="#e03030"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      fill="none"/>
+            </svg>
+
+        </div>
+
+        <!-- Dynamic Heading -->
+        <h2 class="panel-headline">
+            <%= activeTab === 'signup'
+                ? 'Join the PawGo family today'
+                : 'Welcome back to PawGo' %>
+        </h2>
+
+        <p class="panel-sub">
+            <%= activeTab === 'signup'
+                ? 'Because your pet deserves the best care. Join thousands of pet parents today.'
+                : 'Your pet’s health records, appointments and care — all in one place.' %>
+        </p>
+
+        <!-- Checklist -->
+        <ul class="checklist">
+
+            <li>
+                <div class="check-icon">✓</div>
+                Trusted by thousands of pet owners
+            </li>
+
+            <li>
+                <div class="check-icon">✓</div>
+                Vet-approved health tracking
+            </li>
+
+            <li>
+                <div class="check-icon">✓</div>
+                Secure & private pet records
+            </li>
+
+        </ul>
+
+        <p class="panel-tagline">
+            "Because Your Pet Deserves The Best"
+        </p>
+
+    </div>
+    <!-- RIGHT PANEL -->
+<div class="right-panel">
+
+    <div class="right-paws">
+        <span>🐾</span>
+        <span>🐾</span>
+        <span>🐾</span>
+        <span>🐾</span>
+        <span>🐾</span>
+        <span>🐾</span>
+    </div>
+
+    <!-- Toggle -->
+    <div class="auth-toggle">
+
+        <div class="toggle-slider 
+            <%= activeTab === 'signup' ? 'right' : '' %>">
+        </div>
+
+        <button
+            class="toggle-btn <%= activeTab === 'signin' ? 'active' : '' %>"
+            onclick="switchTab('signin')">
+            Sign In
+        </button>
+
+        <button
+            class="toggle-btn <%= activeTab === 'signup' ? 'active' : '' %>"
+            onclick="switchTab('signup')">
+            Sign Up
+        </button>
+
+    </div>
+
+    <!-- AUTH CARD -->
+    <div class="auth-card">
+
+        <!-- ========================= -->
+        <!-- SIGN IN FORM -->
+        <!-- ========================= -->
+        <div
+            id="signinForm"
+            class="form-view <%= activeTab === 'signin' ? 'active' : '' %>">
+
+            <h2 class="card-title">
+                Welcome back 👋
+            </h2>
+
+            <p class="card-sub">
+                Sign in to access your pet dashboard
+            </p>
+
+            <form action="/login" method="POST">
+
+                <!-- Login Error -->
+                <% if(loginError){ %>
+                    <div class="server-error">
+                        <%= loginError %>
+                    </div>
+                <% } %>
+
+                <!-- Email -->
+                <div class="field-group">
+
+                    <label class="field-label">
+                        Email Address
+                    </label>
+
+                    <div class="field-wrap">
+
+                        <span class="field-icon">
+                            📧
+                        </span>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="field-input"
+                            placeholder="you@example.com"
+                            value="<%= oldInput?.email || '' %>"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+                <div class="field-group">
+
+                    <label class="field-label">
+                        Password
+                    </label>
+
+                    <div class="field-wrap">
+
+                        <span class="field-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="signinPwd"
+                            class="field-input"
+                            placeholder="Enter password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="eye-btn"
+                            onclick="togglePassword('signinPwd')">
+
+                            👁️
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <a href="/forgot-password"
+                   class="forgot-link">
+                    Forgot Password?
+                </a>
+
+                <button class="btn-primary">
+                    Sign In
+                    <span class="btn-arrow">
+                        →
+                    </span>
+                </button>
+
+            </form>
+
+            <p class="switch-text">
+                Don't have an account?
+
+                <a href="#"
+                   onclick="switchTab('signup')">
+                    Create one free
+                </a>
+            </p>
+
+        </div>
+                <!-- ========================= -->
+        <!-- SIGN UP FORM -->
+        <!-- ========================= -->
+        <div
+            id="signupForm"
+            class="form-view <%= activeTab === 'signup' ? 'active' : '' %>">
+
+            <h2 class="card-title">
+                Create your account
+            </h2>
+
+            <p class="card-sub">
+                Start your pet care journey with PawGo
+            </p>
+
+            <form action="/signup" method="POST">
+
+                <!-- Full Name -->
+                <div class="field-group">
+
+                    <label class="field-label">
+                        Full Name
+                    </label>
+
+                    <div class="field-wrap">
+
+                        <span class="field-icon">
+                            👤
+                        </span>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="field-input"
+                            placeholder="Enter your name"
+                            value="<%= oldInput?.name || '' %>"
+                            required>
+
+                    </div>
+
+                    <!-- Name Error -->
+                    <% if(signupErrors?.name){ %>
+                        <p class="input-error">
+                            <%= signupErrors.name %>
+                        </p>
+                    <% } %>
+
+                </div>
+
+                <!-- Email -->
+                <div class="field-group">
+
+                    <label class="field-label">
+                        Email Address
+                    </label>
+
+                    <div class="field-wrap">
+
+                        <span class="field-icon">
+                            📧
+                        </span>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="field-input"
+                            placeholder="you@example.com"
+                            value="<%= oldInput?.email || '' %>"
+                            required>
+
+                    </div>
+
+                    <!-- Email Error -->
+                    <% if(signupErrors?.email){ %>
+                        <p class="input-error">
+                            <%= signupErrors.email %>
+                        </p>
+                    <% } %>
+
+                </div>
+
+                <!-- Password -->
+                <div class="field-group">
+
+                    <label class="field-label">
+                        Password
+                    </label>
+
+                    <div class="field-wrap">
+
+                        <span class="field-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="signupPwd"
+                            class="field-input"
+                            placeholder="Create a strong password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="eye-btn"
+                            onclick="togglePassword('signupPwd')">
+
+                            👁️
+
+                        </button>
+
+                    </div>
+
+                    <!-- Password validation -->
+                    <div class="password-rules">
+
+                        <p id="capitalRule" class="rule invalid">
+                            ❌ Must contain one uppercase letter
+                        </p>
+
+                        <p id="smallRule" class="rule invalid">
+                            ❌ Must contain one lowercase letter
+                        </p>
+
+                        <p id="numberRule" class="rule invalid">
+                            ❌ Must contain one number
+                        </p>
+
+                        <p id="specialRule" class="rule invalid">
+                            ❌ Must contain one special character
+                        </p>
+
+                        <p id="lengthRule" class="rule invalid">
+                            ❌ Minimum 8 characters
+                        </p>
+
+                    </div>
+
+                    <!-- Backend password error -->
+                    <% if(signupErrors?.password){ %>
+                        <p class="input-error">
+                            <%= signupErrors.password %>
+                        </p>
+                    <% } %>
+
+                </div>
+
+                <p class="tos-text">
+                    By signing up you agree to our
+                    <a href="/terms">
+                        Terms of Service
+                    </a>
+                    and
+                    <a href="/privacy">
+                        Privacy Policy
+                    </a>.
+                </p>
+
+                <button class="btn-primary">
+                    Create Account
+                    <span class="btn-arrow">
+                        →
+                    </span>
+                </button>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+
+                <a href="#"
+                   onclick="switchTab('signin')">
+                    Sign In
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+</div>
+<script>
+
+    // =========================
+    // TAB SWITCH
+    // =========================
+    function switchTab(tab){
+
+        const signinForm =
+            document.getElementById("signinForm");
+
+        const signupForm =
+            document.getElementById("signupForm");
+
+        const slider =
+            document.querySelector(".toggle-slider");
+
+        const signinBtn =
+            document.querySelectorAll(".toggle-btn")[0];
+
+        const signupBtn =
+            document.querySelectorAll(".toggle-btn")[1];
+
+        const catSvg =
+            document.getElementById("catSvg");
+
+        const dogSvg =
+            document.getElementById("dogSvg");
+
+        const headline =
+            document.querySelector(".panel-headline");
+
+        const sub =
+            document.querySelector(".panel-sub");
+
+        if(tab === "signup"){
+
+            signinForm.classList.remove("active");
+            signupForm.classList.add("active");
+
+            slider.classList.add("right");
+
+            signinBtn.classList.remove("active");
+            signupBtn.classList.add("active");
+
+            catSvg.classList.remove("hidden");
+            dogSvg.classList.add("hidden");
+
+            headline.innerHTML =
+                "Join the PawGo family today";
+
+            sub.innerHTML =
+                "Because your pet deserves the best care. Join thousands of pet parents today.";
+
+        }
+
+        else{
+
+            signupForm.classList.remove("active");
+            signinForm.classList.add("active");
+
+            slider.classList.remove("right");
+
+            signupBtn.classList.remove("active");
+            signinBtn.classList.add("active");
+
+            dogSvg.classList.remove("hidden");
+            catSvg.classList.add("hidden");
+
+            headline.innerHTML =
+                "Welcome back to PawGo";
+
+            sub.innerHTML =
+                "Your pet’s health records, appointments and care — all in one place.";
+
+        }
+    }
+
+
+    // =========================
+    // SHOW / HIDE PASSWORD
+    // =========================
+    function togglePassword(id){
+
+        const input =
+            document.getElementById(id);
+
+        if(input.type === "password"){
+            input.type = "text";
+        }
+
+        else{
+            input.type = "password";
+        }
+
+    }
+
+
+    // =========================
+    // LIVE PASSWORD VALIDATION
+    // =========================
+    const signupPassword =
+        document.getElementById("signupPwd");
+
+    const passwordRules =
+        document.querySelector(".password-rules");
+
+    if(signupPassword && passwordRules){
+
+        if(signupPassword.value.length > 0){
+            passwordRules.style.display = "block";
+        }
+
+        signupPassword.addEventListener(
+            "keyup",
+            function(){
+
+            const value =
+                signupPassword.value;
+
+            passwordRules.style.display =
+                value.length > 0 ? "block" : "none";
+
+            // Rules
+            const hasCapital =
+                /[A-Z]/.test(value);
+
+            const hasSmall =
+                /[a-z]/.test(value);
+
+            const hasNumber =
+                /[0-9]/.test(value);
+
+            const hasSpecial =
+                /[!@#$%^&*(),.?":{}|<>]/.test(value);
+
+            const hasLength =
+                value.length >= 8;
+
+
+            updateRule(
+                "capitalRule",
+                hasCapital
+            );
+
+            updateRule(
+                "smallRule",
+                hasSmall
+            );
+
+            updateRule(
+                "numberRule",
+                hasNumber
+            );
+
+            updateRule(
+                "specialRule",
+                hasSpecial
+            );
+
+            updateRule(
+                "lengthRule",
+                hasLength
+            );
+
+        });
+
+    }
+
+
+    // =========================
+    // UPDATE RULE UI
+    // =========================
+    function updateRule(id, isValid){
+
+        const element =
+            document.getElementById(id);
+
+        if(isValid){
+
+            element.classList.add("valid");
+            element.classList.remove("invalid");
+
+            element.innerHTML =
+                element.innerHTML.replace(
+                    "❌",
+                    "✅"
+                );
+        }
+
+        else{
+
+            element.classList.add("invalid");
+            element.classList.remove("valid");
+
+            element.innerHTML =
+                element.innerHTML.replace(
+                    "✅",
+                    "❌"
+                );
+        }
+    }
+
+</script>
+
+</body>
+</html>

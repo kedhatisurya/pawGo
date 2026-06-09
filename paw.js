@@ -31,11 +31,14 @@ const hostrouter = require('./routes/hostrouter');
 const userRouter = require('./routes/userRouter');
 app.use(express.json());
 const authRouter = require('./routes/authRouter');
+const storeRouter = require('./routes/storeRouter');
 app.use(express.static(path.join(__dirname,'public')));
 app.use(express.urlencoded({extended:true}));
 app.use('/api/pawgo',hostrouter);
 app.use(authRouter);
 app.use(userRouter);
+app.use(storeRouter);
+
 app.get("/guest", (req, res) => {
 
     delete req.session.user;

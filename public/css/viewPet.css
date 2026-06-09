@@ -1276,6 +1276,13 @@ span:nth-child(3) {
     .footer__inner {
         flex-direction: column;
     }
+    .hero__action{
+        margin-top: 12px;
+    }
+    .hero__add-btn{
+        margin-bottom  : 15px;
+        padding: 14px 0;
+    }
 }
 
 

@@ -795,7 +795,7 @@
 .primary-btn,
 .secondary-btn{
     text-decoration:none;
-    padding:15px 28px;
+    padding:12px 25px;
     border-radius:16px;
     font-weight:600;
     transition:var(--transition);
@@ -1014,7 +1014,7 @@
     align-items: center;
     justify-content: space-between;
 
-    gap: 20px;
+    gap: 10px;
 }
 
 /* =========================
@@ -1051,24 +1051,29 @@
     align-items: center;
     justify-content: center;
 
-    gap: 8px;
+    gap: 6px; /* reduced from 8px */
 
     flex: 1;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
 .navbar__links a {
     position: relative;
 
-    padding: 10px 16px;
+    padding: 8px 10px; /* reduced from 10px 16px */
 
     border-radius: 14px;
 
-    font-size: .92rem;
+    font-size: .86rem; /* slightly smaller */
     font-weight: 600;
 
     color: var(--navy);
 
     transition: var(--transition);
+
+    white-space: nowrap;
 }
 
 .navbar__links a:hover,
@@ -1114,7 +1119,7 @@
 .navbar__right {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
 
     flex-shrink: 0;
 }
@@ -1124,7 +1129,9 @@
 .guest-buttons {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 4px;
+    padding :0;
+    border-radius: 16px;
 }
 
 /* =========================
@@ -1313,8 +1320,8 @@
 
 @media (max-width: 1100px) {
    .logo{
-       margin-left: 18px;
-                font-size: 23px;
+       margin-left: 23px;
+        font-size: 23px;
     font-weight: 800;
 
     }
@@ -1345,6 +1352,14 @@
     .profile-dropdown {
         width: 240px;
         right: -10px;
+    }
+}
+@media (min-width: 1101px) {
+    .hamburger {
+        display: none;
+    }
+    .navbar__links {
+        font-size: .95rem;
     }
 }
 
